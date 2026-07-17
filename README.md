@@ -1,4 +1,4 @@
-# sigil-agent
+<p align="center"><img src="assets/wordmark.svg" alt="sigil agent" width="660"></p>
 
 > **Embed an agent surface without marrying a runtime.** Your app renders
 > sessions, streaming turns, tool approvals, and attention context against one
