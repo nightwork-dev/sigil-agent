@@ -11,10 +11,8 @@ like to the UI layer — nothing here talks to a specific agent runtime.
 pnpm add @niwork/agent
 ```
 
-This package is published at `0.1.x` to a configured npm registry (a local
-Verdaccio instance at `localhost:4873` during development); point `pnpm` at
-it the same way you would for any other `@sigil/*` package in this
-ecosystem.
+This package is published at `0.1.x` to the public npm registry; plain
+`pnpm add` works with no extra registry configuration.
 
 ## API surface
 

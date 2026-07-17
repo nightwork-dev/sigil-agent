@@ -12,8 +12,7 @@ per-tool-call consent.
 pnpm add @niwork/agent-gonk
 ```
 
-Published at `0.1.x` to a configured npm registry (a local Verdaccio
-instance at `localhost:4873` during development). Depends on `@gonk/auth`,
+Published at `0.1.x` to the public npm registry. Depends on `@gonk/auth`,
 `@gonk/tool-registry`, and `@gonk/tool-registry-mcp` (all pinned to
 `0.3.1`).
 

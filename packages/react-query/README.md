@@ -12,8 +12,7 @@ agent — every write goes through a handler the host wrote and registered.
 pnpm add @niwork/agent-react-query
 ```
 
-Published at `0.1.x` to a configured npm registry (a local Verdaccio
-instance at `localhost:4873` during development). Requires `@niwork/agent`
+Published at `0.1.x` to the public npm registry. Requires `@niwork/agent`
 and `@tanstack/react-query` (`^5.0.0`) as siblings.
 
 ## API surface

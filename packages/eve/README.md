@@ -11,8 +11,7 @@ the host application.
 pnpm add @niwork/agent-eve
 ```
 
-Published at `0.1.x` to a configured npm registry (a local Verdaccio
-instance at `localhost:4873` during development). Requires `@niwork/agent`
+Published at `0.1.x` to the public npm registry. Requires `@niwork/agent`
 and `eve` (`0.24.4`) as siblings.
 
 ## API surface
