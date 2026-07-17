@@ -24,7 +24,7 @@ import type {
   AgentTurnResult,
   AgentToolCallPart,
   AgentToolInputResponse,
-} from "@sigil/agent";
+} from "@niwork/agent";
 
 export type UseEveRuntimeSessionOptions = Omit<
   UseEveAgentOptions<EveMessageData>,

@@ -6,7 +6,7 @@ import {
   createDeduplicatingOutcomeDispatcher,
   type AgentDomainOutcome,
   type AgentOutcomeDispatcher,
-} from "@sigil/agent/outcomes";
+} from "@niwork/agent/outcomes";
 
 export type AgentOutcomeDuplicateKindPolicy =
   | "reject"

@@ -43,7 +43,7 @@ inventing or normalizing application state.
 
 ## Architecture
 
-<p align="center"><img src="assets/architecture.svg" alt="sigil-agent architecture: a host application renders the owned-source registry UI (agent-hud), which composes the versioned, runtime-neutral core package @sigil/agent — closed contracts, Standard Schema validation, and a conformance suite. Core imports no runtime; adapters translate, never re-export. Three adapters, @sigil/agent-eve, @sigil/agent-react-query, and @sigil/agent-gonk, translate into core from above and each bind to one external system below: the Eve runtime, the host's React Query cache, and an authenticated Gonk MCP server." width="880"></p>
+<p align="center"><img src="assets/architecture.svg" alt="sigil-agent architecture: a host application renders the owned-source registry UI (agent-hud), which composes the versioned, runtime-neutral core package @niwork/agent — closed contracts, Standard Schema validation, and a conformance suite. Core imports no runtime; adapters translate, never re-export. Three adapters, @niwork/agent-eve, @niwork/agent-react-query, and @niwork/agent-gonk, translate into core from above and each bind to one external system below: the Eve runtime, the host's React Query cache, and an authenticated Gonk MCP server." width="880"></p>
 
 ## Protocol boundary
 
@@ -56,10 +56,10 @@ and Sigil Agent should prove adapters before changing its core contracts.
 
 | Package | Role |
 | --- | --- |
-| [`@sigil/agent`](./packages/core) | Runtime-neutral contracts, providers, attention, context draft, outcomes, catalog, and the conformance suite. |
-| [`@sigil/agent-eve`](./packages/eve) | Translates Eve sessions/events into core contracts; Eve catalog and semantic-fork helpers. |
-| [`@sigil/agent-react-query`](./packages/react-query) | Dispatches validated domain outcomes through application-owned React Query reconciliation handlers. |
-| [`@sigil/agent-gonk`](./packages/gonk) | Authenticated, framework-mountable Gonk Web MCP handlers and tool-consent bridging. |
+| [`@niwork/agent`](./packages/core) | Runtime-neutral contracts, providers, attention, context draft, outcomes, catalog, and the conformance suite. |
+| [`@niwork/agent-eve`](./packages/eve) | Translates Eve sessions/events into core contracts; Eve catalog and semantic-fork helpers. |
+| [`@niwork/agent-react-query`](./packages/react-query) | Dispatches validated domain outcomes through application-owned React Query reconciliation handlers. |
+| [`@niwork/agent-gonk`](./packages/gonk) | Authenticated, framework-mountable Gonk Web MCP handlers and tool-consent bridging. |
 | [`registry`](./registry) | Owned-source HUD/chat/context/approval UI, installed through the Sigil registry rather than imported as a package. |
 
 All four packages are published at `0.1.x` on a configured npm registry (a
@@ -71,7 +71,7 @@ Embedding the HUD in a host application:
 
 1. Install the runtime-neutral contracts plus the adapters you need:
    ```bash
-   pnpm add @sigil/agent @sigil/agent-eve @sigil/agent-react-query @sigil/agent-gonk
+   pnpm add @niwork/agent @niwork/agent-eve @niwork/agent-react-query @niwork/agent-gonk
    ```
 2. Install the owned-source registry component through the Sigil Design
    registry (it depends on `@sigil/floating-dock`, `@sigil/button`,

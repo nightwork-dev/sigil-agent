@@ -11,14 +11,14 @@ fragment below is drawn from that integration.
 
 ## Package responsibilities
 
-- `@sigil/agent` owns runtime-neutral contracts, providers, attention, context,
+- `@niwork/agent` owns runtime-neutral contracts, providers, attention, context,
   thread controls, and presentation-facing outcomes.
-- `@sigil/agent-eve` translates Eve session state and stream events into those
+- `@niwork/agent-eve` translates Eve session state and stream events into those
   contracts. It does not own product persistence.
-- `@sigil/agent-react-query` validates and dispatches outcomes through
+- `@niwork/agent-react-query` validates and dispatches outcomes through
   application-owned reconciliation handlers. It does not expose raw cache
   authority.
-- `@sigil/agent-gonk` creates authenticated, framework-mountable Web MCP
+- `@niwork/agent-gonk` creates authenticated, framework-mountable Web MCP
   handlers. It owns no listener and does not conflate application
   authorization with tool consent.
 - The registry supplies owned-source HUD and agent presentation composed from
@@ -48,13 +48,13 @@ earlier ones establish. This is the order Sigil Chat wires them in.
 
 ### 1. Authenticated tool transport (Gonk)
 
-Mount one `@sigil/agent-gonk` Web MCP handler per server, with an
+Mount one `@niwork/agent-gonk` Web MCP handler per server, with an
 `AgentMcpAuthorizationPolicy` deciding whether an authenticated principal may
 call application tools at all (Sigil Chat's MCP handler and authorization
 policy):
 
 ```ts
-import { createAgentWebMcpHandler, type AgentMcpAuthorizationPolicy } from "@sigil/agent-gonk"
+import { createAgentWebMcpHandler, type AgentMcpAuthorizationPolicy } from "@niwork/agent-gonk"
 
 const authorizeSigilMcpRequest: AgentMcpAuthorizationPolicy = () => ({
   outcome: "allow",
@@ -119,7 +119,7 @@ through the conformance suite (see below) before treating it as done.
 ### 3. Session and thread persistence
 
 Own durable session storage, active-thread preference, and fork provenance
-outside `@sigil/agent`. Sigil Chat's `agent-threads` domain module backs
+outside `@niwork/agent`. Sigil Chat's `agent-threads` domain module backs
 `AgentThreadControls` with real queries and mutations, and a dedicated
 session-persistence coordinator handles single-writer snapshot persistence
 against `useEveRuntimeSession`'s `onEvent`/`onFinish` callbacks. Provide
@@ -139,7 +139,7 @@ thread-switcher UI can read it:
 
 Provide an `AttentionContext` (`application`, `route`, `selection(s)`,
 `history`) reflecting what the host is currently looking at, and let the
-per-turn context draft (`@sigil/agent/context-draft`) layer user-added
+per-turn context draft (`@niwork/agent/context-draft`) layer user-added
 attachments and exclusions on top of it. Serialize both into
 `AgentSendInput.clientContext` before sending, respecting the user's stored
 privacy level (Sigil Chat's session-wrapping hook):
@@ -195,7 +195,7 @@ Sigil Chat extracts outcomes from tool `output` fields via a small client
 command projector (`AgentOutcomeProjector`) that watches
 `session.data.messages` for newly-`output-available` tool calls and
 dispatches whatever domain outcome (or DOM command) they carry — that
-transport shape is application-specific, not part of `@sigil/agent`'s
+transport shape is application-specific, not part of `@niwork/agent`'s
 contract.
 
 ### 6. Registry UI and navigation render target
@@ -231,7 +231,7 @@ this.
 
 ## Conformance suite
 
-`@sigil/agent/conformance` exports `runAgentRuntimeConformance(fixture)`,
+`@niwork/agent/conformance` exports `runAgentRuntimeConformance(fixture)`,
 which exercises an `AgentRuntimeSession` end to end and asserts every result
 validates against the core schemas. An adapter author for a new runtime
 should write a fixture and run this suite before shipping the adapter.
@@ -267,7 +267,7 @@ interface AgentRuntimeConformanceFixture {
    `respondToToolInput([{ requestId: "request-approval", optionId: "allow" }])`
    and validates the resulting `AgentTurnResult` shape.
 
-`@sigil/agent-eve`'s own test suite is the reference invocation
+`@niwork/agent-eve`'s own test suite is the reference invocation
 (`packages/eve/src/index.test.ts`): it builds Eve-shaped fixture data, wraps
 `createEveRuntimeSession` around it for each scenario, and reconnects from a
 `structuredClone` of the same data to prove the Eve adapter's projection is

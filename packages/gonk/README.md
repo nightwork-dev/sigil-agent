@@ -1,4 +1,4 @@
-# @sigil/agent-gonk
+# @niwork/agent-gonk
 
 Creates authenticated, framework-mountable [Gonk](https://www.npmjs.com/package/@gonk/tool-registry)
 Web MCP handlers for an agent runtime, and a bridge from an application's
@@ -9,7 +9,7 @@ per-tool-call consent.
 ## Install
 
 ```bash
-pnpm add @sigil/agent-gonk
+pnpm add @niwork/agent-gonk
 ```
 
 Published at `0.1.x` to a configured npm registry (a local Verdaccio
@@ -57,7 +57,7 @@ authenticated principals may call application tools) and leave per-call
 risk to the registry's approval provider:
 
 ```ts
-import { createAgentWebMcpHandler, type AgentMcpAuthorizationPolicy } from "@sigil/agent-gonk"
+import { createAgentWebMcpHandler, type AgentMcpAuthorizationPolicy } from "@niwork/agent-gonk"
 
 const authorizeSigilMcpRequest: AgentMcpAuthorizationPolicy = () => ({
   outcome: "allow",

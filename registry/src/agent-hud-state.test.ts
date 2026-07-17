@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   formatAttentionLabel,
   type AgentRuntimeSession,
-} from "@sigil/agent";
+} from "@niwork/agent";
 import {
   getAgentHudApprovalActions,
   getAgentHudForkIntent,

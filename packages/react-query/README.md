@@ -1,6 +1,6 @@
-# @sigil/agent-react-query
+# @niwork/agent-react-query
 
-Routes validated `@sigil/agent` domain outcomes through an
+Routes validated `@niwork/agent` domain outcomes through an
 application-owned handler registry, with explicit duplicate-kind and
 unhandled-outcome policy, into React Query cache invalidation or
 revision-guarded replacement. It never exposes raw cache authority to the
@@ -9,17 +9,17 @@ agent — every write goes through a handler the host wrote and registered.
 ## Install
 
 ```bash
-pnpm add @sigil/agent-react-query
+pnpm add @niwork/agent-react-query
 ```
 
 Published at `0.1.x` to a configured npm registry (a local Verdaccio
-instance at `localhost:4873` during development). Requires `@sigil/agent`
+instance at `localhost:4873` during development). Requires `@niwork/agent`
 and `@tanstack/react-query` (`^5.0.0`) as siblings.
 
 ## API surface
 
 - `createReactQueryOutcomeDispatcher(options)` — builds an
-  `AgentOutcomeDispatcher` (from `@sigil/agent/outcomes`).
+  `AgentOutcomeDispatcher` (from `@niwork/agent/outcomes`).
   `options`:
   - `queryClient` — the `QueryClient` to reconcile against.
   - `handlers` — `AgentOutcomeReconciliationHandler[]`, one per outcome
@@ -54,11 +54,11 @@ Grounded in Sigil Chat's `agent-domain-outcomes.tsx` module, which registers
 one handler and invalidates a detail query on a document-changed outcome:
 
 ```tsx
-import type { AgentDomainOutcome } from "@sigil/agent/outcomes"
+import type { AgentDomainOutcome } from "@niwork/agent/outcomes"
 import {
   createReactQueryOutcomeDispatcher,
   type AgentOutcomeReconciliationHandler,
-} from "@sigil/agent-react-query"
+} from "@niwork/agent-react-query"
 import { useQueryClient } from "@tanstack/react-query"
 
 const reviewDocumentChangedHandler: AgentOutcomeReconciliationHandler = {

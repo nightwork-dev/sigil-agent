@@ -17,7 +17,7 @@ before anything else:
   durable state from cache or transcripts, and raw cache authority stays
   private.
 - A new runtime adapter must pass the shared conformance suite in
-  `@sigil/agent` before it is considered real. See
+  `@niwork/agent` before it is considered real. See
   [`docs/HOST-INTEGRATION.md`](./docs/HOST-INTEGRATION.md).
 
 ## Working on the repo

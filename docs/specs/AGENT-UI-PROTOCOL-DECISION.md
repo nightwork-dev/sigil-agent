@@ -2,7 +2,7 @@
 
 > Status: decision brief; compatibility work not yet implemented
 > Updated: 2026-07-16
-> Scope: `@sigil/agent` public contracts and future runtime adapters
+> Scope: `@niwork/agent` public contracts and future runtime adapters
 
 ## Plain-English ruling
 
@@ -38,7 +38,7 @@ runtime adapter and event reducer
 Sigil Agent presentation contracts and UI
 ```
 
-Do not add either dependency to `@sigil/agent` until the compatibility fixtures
+Do not add either dependency to `@niwork/agent` until the compatibility fixtures
 below have been written. An adapter may depend on one of them; the visual core
 should not inherit a transport runtime by accident.
 
@@ -94,22 +94,22 @@ context inspection, review, and reconciliation.
 
 Existing packages remain:
 
-- `@sigil/agent` — presentation contracts, React provider, attention and
+- `@niwork/agent` — presentation contracts, React provider, attention and
   approval callbacks;
-- `@sigil/agent-eve` — Eve-to-core projection;
-- `@sigil/agent-react-query` — server-state reconciliation; and
-- `@sigil/agent-gonk` — authenticated Gonk tools and durable outcome bindings.
+- `@niwork/agent-eve` — Eve-to-core projection;
+- `@niwork/agent-react-query` — server-state reconciliation; and
+- `@niwork/agent-gonk` — authenticated Gonk tools and durable outcome bindings.
 
 Potential packages are gated, not approved automatically:
 
-- `@sigil/agent-ai-sdk` — add only after a real AI SDK consumer proves the
+- `@niwork/agent-ai-sdk` — add only after a real AI SDK consumer proves the
   mapping. It should accept or project `UIMessage` and use AI SDK transport
-  helpers without making `@sigil/agent` depend on AI SDK.
-- `@sigil/agent-ag-ui` — add only when a real AG-UI runtime is consumed. It
+  helpers without making `@niwork/agent` depend on AI SDK.
+- `@niwork/agent-ag-ui` — add only when a real AG-UI runtime is consumed. It
   should reduce ordered AG-UI events into the same presentation projection and
   preserve run/thread identifiers and raw-event provenance.
 
-Do not create a generic `@sigil/agent-protocol` package. The protocol already
+Do not create a generic `@niwork/agent-protocol` package. The protocol already
 belongs to the runtime or to AG-UI; another neutral envelope would recreate the
 problem this review is trying to remove.
 

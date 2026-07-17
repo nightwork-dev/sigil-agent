@@ -9,7 +9,7 @@ import {
 import {
   AgentDomainOutcomeSchema,
   type AgentDomainOutcome,
-} from "@sigil/agent/outcomes";
+} from "@niwork/agent/outcomes";
 
 function handler(
   kind: string,

@@ -29,7 +29,7 @@ importers:
 
   packages/eve:
     dependencies:
-      '@sigil/agent':
+      '@niwork/agent':
         specifier: workspace:*
         version: link:../core
       eve:
@@ -70,7 +70,7 @@ importers:
 
   packages/react-query:
     dependencies:
-      '@sigil/agent':
+      '@niwork/agent':
         specifier: workspace:*
         version: link:../core
       '@standard-schema/spec':
@@ -89,7 +89,7 @@ importers:
 
   registry:
     dependencies:
-      '@sigil/agent':
+      '@niwork/agent':
         specifier: workspace:*
         version: link:../packages/core
     devDependencies:

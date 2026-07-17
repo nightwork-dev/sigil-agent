@@ -29,7 +29,7 @@ import {
   type AgentRuntimeSession,
   type AgentThreadControls,
   type AttentionPrivacyLevel,
-} from "@sigil/agent";
+} from "@niwork/agent";
 import { Button } from "@/registry/sigil/ui/button";
 import {
   Select,

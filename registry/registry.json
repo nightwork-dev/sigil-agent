@@ -7,7 +7,7 @@
       "name": "agent-hud",
       "type": "registry:ui",
       "dependencies": [
-        "@sigil/agent",
+        "@niwork/agent",
         "react"
       ],
       "registryDependencies": [

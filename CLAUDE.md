@@ -10,10 +10,10 @@ not that one.
 
 ```
 packages/
-  core/         @sigil/agent — runtime-neutral contracts, providers, attention, outcomes, catalog, conformance
-  eve/          @sigil/agent-eve — Eve runtime adapter
-  react-query/  @sigil/agent-react-query — outcome reconciliation adapter
-  gonk/         @sigil/agent-gonk — authenticated Gonk MCP tool adapter
+  core/         @niwork/agent — runtime-neutral contracts, providers, attention, outcomes, catalog, conformance
+  eve/          @niwork/agent-eve — Eve runtime adapter
+  react-query/  @niwork/agent-react-query — outcome reconciliation adapter
+  gonk/         @niwork/agent-gonk — authenticated Gonk MCP tool adapter
 registry/       @sigil/agent-registry-source — owned-source installable HUD components (private, not published)
 docs/
   HOST-INTEGRATION.md   the host contract and wiring order
@@ -24,7 +24,7 @@ pnpm workspace (`pnpm-workspace.yaml`): `packages/*` and `registry`.
 
 ## Neutrality invariants
 
-`@sigil/agent` (`packages/core`) must not import Eve, Gonk, TanStack Router,
+`@niwork/agent` (`packages/core`) must not import Eve, Gonk, TanStack Router,
 React Query, or product persistence. Runtime adapters translate into its
 public contracts; applications compose and persist. Check before merging any
 change to `packages/core`:
@@ -35,7 +35,7 @@ rg -n 'from "(eve|@gonk|@tanstack/react-router|@tanstack/react-query)' packages/
 
 A clean check exits 1 (no matches). `AgentSendInput.clientContext` is an
 opaque, application-serialized string — adapters transport it, they never
-parse or normalize it. Reconciliation (`@sigil/agent-react-query`) invalidates
+parse or normalize it. Reconciliation (`@niwork/agent-react-query`) invalidates
 or replaces cached reads; it never performs the underlying write. Client
 metadata (`AgentCapabilityCatalog`, `AttentionContext`, outcome payloads) is
 display-only and never carries authorization or consent policy. See
@@ -59,12 +59,12 @@ not carry a local `FloatingDock` shim or a sibling-worktree dependency, by
 design (see `registry/README.md`).
 
 Run a single package's checks by `cd`-ing into it, or `pnpm --filter
-@sigil/agent test`.
+@niwork/agent test`.
 
 ## Adapter conformance
 
-Any new runtime adapter (a package analogous to `@sigil/agent-eve`) should run
-`runAgentRuntimeConformance` from `@sigil/agent/conformance` against a test
+Any new runtime adapter (a package analogous to `@niwork/agent-eve`) should run
+`runAgentRuntimeConformance` from `@niwork/agent/conformance` against a test
 fixture before shipping — see "Conformance suite" in
 [`docs/HOST-INTEGRATION.md`](./docs/HOST-INTEGRATION.md) for the mechanism and
 `packages/eve/src/index.test.ts` for the reference invocation.
@@ -72,8 +72,8 @@ fixture before shipping — see "Conformance suite" in
 ## Release/publish
 
 No `publish`/`release` script exists in any `package.json` yet. Packages are
-versioned in their own `package.json` (`@sigil/agent`, `@sigil/agent-eve`,
-`@sigil/agent-react-query` at `0.1.0`; `@sigil/agent-gonk` at `0.1.2`) and
+versioned in their own `package.json` (`@niwork/agent`, `@niwork/agent-eve`,
+`@niwork/agent-react-query` at `0.1.0`; `@niwork/agent-gonk` at `0.1.2`) and
 published to a configured npm registry by hand (a local Verdaccio instance
 at `localhost:4873` during development). `registry`
 (`@sigil/agent-registry-source`) is `"private": true` and is never published

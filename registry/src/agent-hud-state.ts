@@ -7,7 +7,7 @@ import {
   type AgentRuntimeSession,
   type AgentTurnResult,
   type AttentionContext,
-} from "@sigil/agent";
+} from "@niwork/agent";
 
 export type AgentHudTriggerState = "approval" | "busy" | "idle";
 

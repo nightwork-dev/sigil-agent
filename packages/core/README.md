@@ -1,4 +1,4 @@
-# @sigil/agent
+# @niwork/agent
 
 Runtime-neutral React contracts, providers, and presentation-facing helpers
 for embedding an agent in a host application. It defines what an agent
@@ -8,7 +8,7 @@ like to the UI layer — nothing here talks to a specific agent runtime.
 ## Install
 
 ```bash
-pnpm add @sigil/agent
+pnpm add @niwork/agent
 ```
 
 This package is published at `0.1.x` to a configured npm registry (a local
@@ -73,7 +73,7 @@ Outcomes (`./outcomes`):
 
 - `AgentDomainOutcome` — `{ id, kind, resource, operation?, changedIds?,
   deduplicate? }`, the presentation-facing shape a tool result projects into
-  when it names a domain-level effect (see `@sigil/agent-react-query` for the
+  when it names a domain-level effect (see `@niwork/agent-react-query` for the
   dispatcher that consumes these).
 - `AgentDomainOutcomeSchema`, `createDeduplicatingOutcomeDispatcher()`.
 
@@ -81,7 +81,7 @@ Catalog (`./catalog`):
 
 - `AgentCapabilityCatalog`, `AgentCatalogEntry`, `AgentCatalogProvider` — a
   neutral projection of what skills/subagents a runtime exposes, for hosts
-  that want to render a capability browser. `@sigil/agent-eve` supplies the
+  that want to render a capability browser. `@niwork/agent-eve` supplies the
   Eve-backed provider.
 
 Conformance (`./conformance`):
@@ -106,7 +106,7 @@ import {
   isAgentSessionBusy,
   useAgentRuntimeSession,
   type AgentRuntimeSession,
-} from "@sigil/agent"
+} from "@niwork/agent"
 
 function AgentHost({
   session,
@@ -144,7 +144,7 @@ function AgentTriggerLabel() {
   rendering; they never carry authorization or consent policy.
 - **Reconciliation is not mutation.** `AgentDomainOutcome` names an effect a
   tool already performed server-side; consuming it (in
-  `@sigil/agent-react-query`) invalidates or replaces cached reads, it never
+  `@niwork/agent-react-query`) invalidates or replaces cached reads, it never
   performs the write.
 
 See [`../../docs/HOST-INTEGRATION.md`](../../docs/HOST-INTEGRATION.md) for

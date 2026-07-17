@@ -5,7 +5,7 @@ import {
   type AgentCapabilityCatalog,
   type AgentCatalogEntry,
   type AgentCatalogProvider,
-} from "@sigil/agent/catalog";
+} from "@niwork/agent/catalog";
 
 export interface EveCatalogProviderOptions {
   readonly origin: string;

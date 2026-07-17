@@ -3,7 +3,7 @@ import type { EveMessage, EveMessageData } from "eve/react";
 import {
   AGENT_RUNTIME_CONFORMANCE_DATA,
   runAgentRuntimeConformance,
-} from "@sigil/agent/conformance";
+} from "@niwork/agent/conformance";
 
 import {
   createEveRuntimeSession,

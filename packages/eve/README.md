@@ -1,18 +1,18 @@
-# @sigil/agent-eve
+# @niwork/agent-eve
 
 Translates an [Eve](https://www.npmjs.com/package/eve) session — messages,
-tool calls, authorization, streaming status — into `@sigil/agent`'s
+tool calls, authorization, streaming status — into `@niwork/agent`'s
 runtime-neutral contracts. It owns no product persistence; that stays with
 the host application.
 
 ## Install
 
 ```bash
-pnpm add @sigil/agent-eve
+pnpm add @niwork/agent-eve
 ```
 
 Published at `0.1.x` to a configured npm registry (a local Verdaccio
-instance at `localhost:4873` during development). Requires `@sigil/agent`
+instance at `localhost:4873` during development). Requires `@niwork/agent`
 and `eve` (`0.24.4`) as siblings.
 
 ## API surface
@@ -65,8 +65,8 @@ which wraps `useEveRuntimeSession` with persistence and fork-context
 composition:
 
 ```tsx
-import { useEveRuntimeSession } from "@sigil/agent-eve"
-import type { AgentRuntimeSession } from "@sigil/agent"
+import { useEveRuntimeSession } from "@niwork/agent-eve"
+import type { AgentRuntimeSession } from "@niwork/agent"
 
 function useThreadSession(thread: {
   eve: { events: HandleMessageStreamEvent[]; session: SessionState }
@@ -100,4 +100,4 @@ function useThreadSession(thread: {
 
 See [`../../docs/HOST-INTEGRATION.md`](../../docs/HOST-INTEGRATION.md) for
 the full host contract, including how the conformance suite in
-`@sigil/agent/conformance` exercises an adapter like this one.
+`@niwork/agent/conformance` exercises an adapter like this one.

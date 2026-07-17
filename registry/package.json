@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@sigil/agent": "workspace:*"
+    "@niwork/agent": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0"

@@ -1,8 +1,12 @@
 {
-  "name": "@sigil/agent",
+  "name": "@niwork/agent",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "files": [
     "README.md",
     "src/**/*.ts",

@@ -213,7 +213,7 @@ export function Textarea(props: ComponentProps<"textarea">): ReactElement;
             "@/registry/sigil/ui/floating-dock": ["stubs/floating-dock.tsx"],
             "@/registry/sigil/ui/select": ["stubs/select.tsx"],
             "@/registry/sigil/ui/textarea": ["stubs/textarea.tsx"],
-            "@sigil/agent": ["../../../packages/core/src/index.ts"],
+            "@niwork/agent": ["../../../packages/core/src/index.ts"],
           },
         },
         files: ["registry/sigil/ui/agent-hud.tsx"],

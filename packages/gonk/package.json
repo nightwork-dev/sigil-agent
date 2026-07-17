@@ -1,8 +1,12 @@
 {
-  "name": "@sigil/agent-gonk",
+  "name": "@niwork/agent-gonk",
   "version": "0.1.2",
   "license": "Apache-2.0",
   "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "files": [
     "README.md",
     "src/**/*.ts",

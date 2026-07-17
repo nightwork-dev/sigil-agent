@@ -3,7 +3,7 @@
 These components are owned source for installation through the Sigil registry.
 They expect the consumer to install:
 
-- `@sigil/agent` for neutral runtime and attention contracts.
+- `@niwork/agent` for neutral runtime and attention contracts.
 - Sigil Design's `floating-dock` registry item for anchoring, open/detached
   state, portal ownership, panel geometry, and responsive controls.
 
