@@ -6,7 +6,49 @@ settings:
 
 importers:
 
-  .: {}
+  .:
+    devDependencies:
+      vitest:
+        specifier: ^3.2.0
+        version: 3.2.7(jiti@2.7.0)(jsdom@29.1.1)(lightningcss@1.32.0)
+
+  examples/basic-eve:
+    dependencies:
+      '@niwork/agent':
+        specifier: workspace:^
+        version: link:../../packages/core
+      '@niwork/agent-eve':
+        specifier: workspace:^
+        version: link:../../packages/eve
+      react:
+        specifier: ^19.0.0
+        version: 19.2.7
+    devDependencies:
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.2.17
+      typescript:
+        specifier: ^5.9.0
+        version: 5.9.3
+
+  examples/eve-gonk:
+    dependencies:
+      '@gonk/tool-registry':
+        specifier: 0.3.1
+        version: 0.3.1
+      '@niwork/agent':
+        specifier: workspace:^
+        version: link:../../packages/core
+      '@niwork/agent-eve':
+        specifier: workspace:^
+        version: link:../../packages/eve
+      '@niwork/agent-gonk':
+        specifier: workspace:^
+        version: link:../../packages/gonk
+    devDependencies:
+      typescript:
+        specifier: ^5.9.0
+        version: 5.9.3
 
   packages/core:
     dependencies:
@@ -30,7 +72,7 @@ importers:
   packages/eve:
     dependencies:
       '@niwork/agent':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../core
       eve:
         specifier: 0.24.4
@@ -71,7 +113,7 @@ importers:
   packages/react-query:
     dependencies:
       '@niwork/agent':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../core
       '@standard-schema/spec':
         specifier: ^1.1.0
@@ -90,7 +132,7 @@ importers:
   registry:
     dependencies:
       '@niwork/agent':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../packages/core
     devDependencies:
       '@types/react':

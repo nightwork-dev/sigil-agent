@@ -1,22 +1,47 @@
 {
   "name": "@niwork/agent-gonk",
   "version": "0.1.2",
+  "description": "Authenticated Gonk MCP tool transport helpers for Sigil Agent hosts.",
   "license": "Apache-2.0",
   "type": "module",
+  "homepage": "https://github.com/nightwork-dev/sigil-agent#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nightwork-dev/sigil-agent.git",
+    "directory": "packages/gonk"
+  },
+  "bugs": {
+    "url": "https://github.com/nightwork-dev/sigil-agent/issues"
+  },
+  "keywords": [
+    "agent-ui",
+    "gonk",
+    "mcp",
+    "sigil"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.11"
+  },
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org"
   },
   "files": [
     "README.md",
-    "src/**/*.ts",
-    "!src/**/*.test.ts"
+    "dist"
   ],
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
   },
   "scripts": {
-    "test": "vitest run",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "vitest run --config ../../vitest.config.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

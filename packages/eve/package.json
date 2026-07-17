@@ -1,28 +1,59 @@
 {
   "name": "@niwork/agent-eve",
   "version": "0.1.0",
+  "description": "Eve runtime adapter for Sigil Agent runtime-neutral contracts.",
   "license": "Apache-2.0",
   "type": "module",
+  "homepage": "https://github.com/nightwork-dev/sigil-agent#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nightwork-dev/sigil-agent.git",
+    "directory": "packages/eve"
+  },
+  "bugs": {
+    "url": "https://github.com/nightwork-dev/sigil-agent/issues"
+  },
+  "keywords": [
+    "agent-ui",
+    "eve",
+    "react",
+    "sigil"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.11"
+  },
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org"
   },
   "files": [
     "README.md",
-    "src/**/*.ts",
-    "!src/**/*.test.ts"
+    "dist"
   ],
   "exports": {
-    ".": "./src/index.ts",
-    "./catalog": "./src/catalog.ts",
-    "./session": "./src/session.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./catalog": {
+      "types": "./dist/catalog.d.ts",
+      "import": "./dist/catalog.js"
+    },
+    "./session": {
+      "types": "./dist/session.d.ts",
+      "import": "./dist/session.js"
+    }
   },
   "scripts": {
-    "test": "vitest run",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "vitest run --config ../../vitest.config.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@niwork/agent": "workspace:*",
+    "@niwork/agent": "workspace:^",
     "eve": "0.24.4"
   },
   "peerDependencies": {

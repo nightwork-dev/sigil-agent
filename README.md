@@ -73,7 +73,7 @@ and Sigil Agent should prove adapters before changing its core contracts.
 | [`@niwork/agent-eve`](./packages/eve) | Translates Eve sessions/events into core contracts; Eve catalog and semantic-fork helpers. |
 | [`@niwork/agent-react-query`](./packages/react-query) | Dispatches validated domain outcomes through application-owned React Query reconciliation handlers. |
 | [`@niwork/agent-gonk`](./packages/gonk) | Authenticated, framework-mountable Gonk Web MCP handlers and tool-consent bridging. |
-| [`registry`](./registry) | Owned-source HUD/chat/context/approval UI, installed through the Sigil registry rather than imported as a package. |
+| [`registry`](./registry) | Owned-source HUD/chat/context/approval UI, donated to the Sigil Design registry rather than imported as a package. |
 
 All four packages (`@niwork/agent`, `@niwork/agent-eve`,
 `@niwork/agent-react-query`, `@niwork/agent-gonk`) are published at `0.1.x`
@@ -130,7 +130,7 @@ and attention/context serialization — read it before wiring a real host.
 
 | Goal | Install |
 | --- | --- |
-| Render the HUD against Eve | `@niwork/agent` + `@niwork/agent-eve`, plus the `agent-hud` registry item |
+| Render the HUD against Eve | `@niwork/agent` + `@niwork/agent-eve`, plus the `@sigil/agent-hud` registry item |
 | Target a different runtime | `@niwork/agent` only — write your own `AgentRuntimeSession` adapter and run it through `packages/core`'s conformance suite before treating it as done |
 | Update app state from tool results | `@niwork/agent-react-query`, registering a handler per outcome `kind` |
 | Authenticated Gonk tools | `@niwork/agent-gonk`, mounted with an `AgentMcpAuthorizationPolicy` |
@@ -141,13 +141,19 @@ and attention/context serialization — read it before wiring a real host.
    ```bash
    pnpm add @niwork/agent @niwork/agent-eve @niwork/agent-react-query @niwork/agent-gonk
    ```
-2. Install the owned-source registry component through the Sigil Design
-   registry (it depends on `@sigil/floating-dock`, `@sigil/button`,
-   `@sigil/select`, and `@sigil/textarea` — see
-   [`registry/README.md`](./registry/README.md) and `registry/registry.json`
-   for the full install contract):
+2. Configure the Sigil Design registry namespace in `components.json`, then
+   install the owned-source HUD component (it depends on
+   `@sigil/floating-dock`, `@sigil/button`, `@sigil/select`, and
+   `@sigil/textarea`):
+   ```json
+   {
+     "registries": {
+       "@sigil": "https://ui.nightwork.dev/r/{name}.json"
+     }
+   }
+   ```
    ```bash
-   pnpm dlx shadcn@latest add agent-hud
+   pnpm dlx shadcn@latest add @sigil/agent-hud
    ```
 3. Wire the provider tree shown in [Minimal integration](#minimal-integration)
    above, then extend it: `AgentThreadControlsProvider` if the host supports

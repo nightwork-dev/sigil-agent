@@ -200,12 +200,20 @@ contract.
 
 ### 6. Registry UI and navigation render target
 
-Install `agent-hud` (and any other registry items you need) through the
-Sigil Design registry, then compose it with the session/attention providers
-already in place:
+Configure the Sigil Design registry namespace in `components.json`, install
+`@sigil/agent-hud` (and any other registry items you need), then compose it
+with the session/attention providers already in place:
+
+```json
+{
+  "registries": {
+    "@sigil": "https://ui.nightwork.dev/r/{name}.json"
+  }
+}
+```
 
 ```bash
-pnpm dlx shadcn@latest add agent-hud
+pnpm dlx shadcn@latest add @sigil/agent-hud
 ```
 
 ```tsx

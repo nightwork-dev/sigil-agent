@@ -6,11 +6,11 @@
   "type": "module",
   "scripts": {
     "smoke:registry": "node scripts/smoke-registry-contract.mjs",
-    "test": "vitest run && pnpm smoke:registry",
+    "test": "vitest run --config ../vitest.config.ts && pnpm smoke:registry",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@niwork/agent": "workspace:*"
+    "@niwork/agent": "workspace:^"
   },
   "peerDependencies": {
     "react": "^19.0.0"

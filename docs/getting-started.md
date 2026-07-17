@@ -26,17 +26,27 @@ the default path.
 
 `agent-hud` is owned source, not a package — you install it into your app
 and can restyle or extend it freely. It's distributed through the Sigil
-Design registry and depends on four Sigil primitives:
+Design registry and depends on four Sigil primitives. First configure the
+registry namespace in `components.json`:
+
+```json
+{
+  "registries": {
+    "@sigil": "https://ui.nightwork.dev/r/{name}.json"
+  }
+}
+```
+
+Then install the component:
 
 ```bash
-pnpm dlx shadcn@latest add agent-hud
+pnpm dlx shadcn@latest add @sigil/agent-hud
 ```
 
 This pulls in `@sigil/floating-dock`, `@sigil/button`, `@sigil/select`, and
-`@sigil/textarea` as registry dependencies. See
-[`../registry/README.md`](../registry/README.md) and
-[`../registry/registry.json`](../registry/registry.json) for the full
-install contract if `shadcn add` isn't wired up in your project yet.
+`@sigil/textarea` as registry dependencies. The source copy in this repository
+is the implementation donor; Sigil Design owns the public `@sigil` registry
+distribution.
 
 ## 3. Wire the provider tree
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "sigil-agent",
-  "homepage": "https://github.com/abrisene/sigil-agent",
+  "homepage": "https://github.com/nightwork-dev/sigil-agent",
   "items": [
     {
       "name": "agent-hud",
