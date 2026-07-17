@@ -2,4 +2,8 @@ node_modules
 dist
 .turbo
 coverage
-
+.output
+.nitro
+.tanstack
+.vinxi
+**/routeTree.gen.ts
