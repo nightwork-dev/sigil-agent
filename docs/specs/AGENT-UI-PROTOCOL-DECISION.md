@@ -153,8 +153,7 @@ where equivalent and AG-UI treated as an optional transport boundary.
 ## Cross-project index
 
 The studio-wide review and links to the Deadletters, Gonk, and Mirk decisions
-live in
-[`platform/ecosystem/specs/community-primitive-boundary-review.md`](../../../../platform/ecosystem/specs/community-primitive-boundary-review.md).
+live in the ecosystem repository's `community-primitive-boundary-review.md`.
 
 ## References
 
