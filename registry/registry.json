@@ -12,7 +12,9 @@
       ],
       "registryDependencies": [
         "@sigil/button",
-        "@sigil/floating-dock"
+        "@sigil/floating-dock",
+        "@sigil/select",
+        "@sigil/textarea"
       ],
       "files": [
         {

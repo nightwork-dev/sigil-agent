@@ -32,6 +32,14 @@ import {
 } from "@sigil/agent";
 import { Button } from "@/registry/sigil/ui/button";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/sigil/ui/select";
+import { Textarea } from "@/registry/sigil/ui/textarea";
+import {
   getAgentHudApprovalActions,
   getAgentHudPanelDescription,
   getAgentHudStatusLabel,
@@ -165,20 +173,24 @@ export function AgentHudConversation({
     <div data-agent-chat="true">
       {threadControls ? (
         <div aria-label="Agent thread controls">
-          <select
-            aria-label="Active agent session"
+          <Select
             disabled={busy}
-            onChange={(event) =>
-              void threadControls.selectThread(event.currentTarget.value)
-            }
+            onValueChange={(value) => {
+              if (value) void threadControls.selectThread(value);
+            }}
             value={threadControls.activeThreadId}
           >
-            {threadControls.threads.map((thread) => (
-              <option key={thread.id} value={thread.id}>
-                {thread.title}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger aria-label="Active agent session" size="sm">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {threadControls.threads.map((thread) => (
+                <SelectItem key={thread.id} value={thread.id}>
+                  {thread.title}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <Button
             disabled={busy}
             onClick={() => void threadControls.forkActiveThread(forkIntent)}
@@ -241,7 +253,7 @@ export function AgentHudConversation({
         ))}
       </div>
       <form onSubmit={(event) => void submit(event)}>
-        <textarea
+        <Textarea
           aria-label="Agent message"
           disabled={busy}
           onChange={(event) => setInput(event.currentTarget.value)}

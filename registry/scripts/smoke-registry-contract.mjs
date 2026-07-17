@@ -24,6 +24,11 @@ assert(
   "agent-hud must declare @sigil/button as a registry dependency",
 );
 assert(
+  item.registryDependencies.includes("@sigil/select") &&
+    item.registryDependencies.includes("@sigil/textarea"),
+  "agent-hud must declare Sigil form controls as registry dependencies",
+);
+assert(
   !Object.hasOwn(packageJson.dependencies ?? {}, "@workspace/ui") &&
     !Object.hasOwn(packageJson.devDependencies ?? {}, "@workspace/ui"),
   "registry package must not depend on sibling @workspace/ui",
@@ -38,6 +43,8 @@ assert(
 );
 assert(
   agentHudSource.includes('from "@/registry/sigil/ui/button"') &&
+    agentHudSource.includes('from "@/registry/sigil/ui/select"') &&
+    agentHudSource.includes('from "@/registry/sigil/ui/textarea"') &&
     agentHudSource.includes('from "@/registry/sigil/lib/agent-hud-state"'),
   "AgentHud imports must match their installed registry targets",
 );
@@ -170,6 +177,26 @@ export function Button(props: ButtonProps): ReactElement;
     "utf8",
   );
   fs.writeFileSync(
+    path.join(smokeRoot, "stubs/select.tsx"),
+    `import type { ReactElement, ReactNode } from "react";
+
+export function Select(props: { children?: ReactNode; disabled?: boolean; onValueChange?: (value: string | null) => void; value?: string }): ReactElement;
+export function SelectContent(props: { children?: ReactNode }): ReactElement;
+export function SelectItem(props: { children?: ReactNode; value: string }): ReactElement;
+export function SelectTrigger(props: { "aria-label"?: string; children?: ReactNode; size?: "sm" }): ReactElement;
+export function SelectValue(): ReactElement;
+`,
+    "utf8",
+  );
+  fs.writeFileSync(
+    path.join(smokeRoot, "stubs/textarea.tsx"),
+    `import type { ComponentProps, ReactElement } from "react";
+
+export function Textarea(props: ComponentProps<"textarea">): ReactElement;
+`,
+    "utf8",
+  );
+  fs.writeFileSync(
     path.join(smokeRoot, "tsconfig.json"),
     JSON.stringify(
       {
@@ -184,6 +211,8 @@ export function Button(props: ButtonProps): ReactElement;
             ],
             "@/registry/sigil/ui/button": ["stubs/button.tsx"],
             "@/registry/sigil/ui/floating-dock": ["stubs/floating-dock.tsx"],
+            "@/registry/sigil/ui/select": ["stubs/select.tsx"],
+            "@/registry/sigil/ui/textarea": ["stubs/textarea.tsx"],
             "@sigil/agent": ["../../../packages/core/src/index.ts"],
           },
         },
