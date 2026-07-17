@@ -41,6 +41,10 @@ Applications serialize validated attention/context into
 `AgentSendInput.clientContext`; runtime adapters transport that string without
 inventing or normalizing application state.
 
+## Architecture
+
+<p align="center"><img src="assets/architecture.svg" alt="sigil-agent architecture: a host application renders the owned-source registry UI (agent-hud), which composes the versioned, runtime-neutral core package @sigil/agent — closed contracts, Standard Schema validation, and a conformance suite. Core imports no runtime; adapters translate, never re-export. Three adapters, @sigil/agent-eve, @sigil/agent-react-query, and @sigil/agent-gonk, translate into core from above and each bind to one external system below: the Eve runtime, the host's React Query cache, and an authenticated Gonk MCP server." width="880"></p>
+
 ## Protocol boundary
 
 [`docs/specs/AGENT-UI-PROTOCOL-DECISION.md`](./docs/specs/AGENT-UI-PROTOCOL-DECISION.md)

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" viewBox="0 0 880 560"
+     font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" role="img"
+     aria-label="sigil-agent architecture: a host application renders the owned-source registry UI (agent-hud), which composes the versioned, runtime-neutral core package @sigil/agent — closed contracts, Standard Schema validation, and a conformance suite. Core imports no runtime; adapters translate, never re-export. Three adapters, @sigil/agent-eve, @sigil/agent-react-query, and @sigil/agent-gonk, translate into core from above and each bind to one external system below: the Eve runtime, the host's React Query cache, and an authenticated Gonk MCP server.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1a"/><stop offset="1" stop-color="#0c1322"/>
+    </linearGradient>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#5a6f96"/>
+    </marker>
+    <marker id="arc" markerWidth="11" markerHeight="11" refX="8" refY="3.2" orient="auto">
+      <path d="M0,0 L8,3.2 L0,6.4 Z" fill="#2bd4ff"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="560" rx="14" fill="url(#bg)"/>
+
+  <text x="440" y="28" text-anchor="middle" font-size="13" fill="#6f84a8">Hosts compose owned UI over a versioned core — adapters translate a runtime into it, never the reverse.</text>
+
+  <!-- HOST APPLICATION band: label y=54, box x=32 y=62 w=816 h=60 -->
+  <text x="32" y="54" font-size="11" font-weight="600" letter-spacing="1.5" fill="#6f84a8">HOST APPLICATION</text>
+  <g>
+    <rect x="32" y="62" width="816" height="60" rx="13" fill="#0e1626" stroke="#243250" stroke-width="1.5"/>
+    <rect x="32" y="62" width="816" height="4" rx="2" fill="#2bd4ff"/>
+    <text x="440" y="90" text-anchor="middle" font-size="19" font-weight="700" fill="#eaf1ff">Host application</text>
+    <text x="440" y="110" text-anchor="middle" font-size="12" fill="#8aa0c4">navigation render target · approval policy · persistence · outcome handlers · clientContext serialization</text>
+  </g>
+
+  <line x1="440" y1="122" x2="440" y2="148" stroke="#5a6f96" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- REGISTRY UI band: label y=140, box y=148 h=54 -->
+  <text x="32" y="140" font-size="11" font-weight="600" letter-spacing="1.5" fill="#6f84a8">REGISTRY UI (OWNED SOURCE)</text>
+  <g>
+    <rect x="32" y="148" width="816" height="54" rx="13" fill="#0e1626" stroke="#243250" stroke-width="1.5"/>
+    <rect x="32" y="148" width="816" height="4" rx="2" fill="#2bd4ff"/>
+    <text x="440" y="174" text-anchor="middle" font-size="17" font-weight="700" fill="#eaf1ff">agent-hud</text>
+    <text x="440" y="192" text-anchor="middle" font-size="12" fill="#8aa0c4">installed as source through the Sigil Design registry, depends on core's providers</text>
+  </g>
+
+  <line x1="440" y1="202" x2="440" y2="228" stroke="#5a6f96" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- CORE band: label y=220, box y=228 h=88, emphasized fail-closed boundary -->
+  <text x="32" y="220" font-size="11" font-weight="600" letter-spacing="1.5" fill="#6f84a8">CORE — VERSIONED, RUNTIME-NEUTRAL</text>
+  <g>
+    <rect x="32" y="228" width="816" height="88" rx="13" fill="#102a3a" stroke="#2bd4ff" stroke-width="2"/>
+    <rect x="32" y="228" width="816" height="5" rx="2" fill="#2bd4ff"/>
+    <text x="440" y="256" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700" fill="#9ce8ff">@sigil/agent</text>
+    <text x="440" y="278" text-anchor="middle" font-size="12.5" fill="#8aa0c4">closed contracts · Standard Schema validation · conformance suite</text>
+    <text x="440" y="298" text-anchor="middle" font-size="13" font-weight="600" font-style="italic" fill="#9ce8ff">core imports no runtime — adapters translate, never re-export</text>
+  </g>
+
+  <!-- adapters translate UP into core: three verticals, x = 157 / 440 / 723, y 348 -> 316 -->
+  <line x1="157" y1="348" x2="157" y2="316" stroke="#2bd4ff" stroke-width="2" marker-end="url(#arc)"/>
+  <line x1="440" y1="348" x2="440" y2="316" stroke="#2bd4ff" stroke-width="2" marker-end="url(#arc)"/>
+  <line x1="723" y1="348" x2="723" y2="316" stroke="#2bd4ff" stroke-width="2" marker-end="url(#arc)"/>
+
+  <!-- ADAPTERS band: label y=340, three cards w=250 h=66 y=348 ; x = 32 + i*283 (32,315,598) -->
+  <text x="172" y="340" font-size="11" font-weight="600" letter-spacing="1.5" fill="#6f84a8">ADAPTERS — TRANSLATE INTO CORE</text>
+  <g>
+    <rect x="32" y="348" width="250" height="66" rx="13" fill="#0e1626" stroke="#243250" stroke-width="1.5"/>
+    <rect x="32" y="348" width="250" height="4" rx="2" fill="#2bd4ff"/>
+    <text x="157" y="372" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" fill="#9ce8ff">@sigil/agent-eve</text>
+    <text x="157" y="390" text-anchor="middle" font-size="11.5" fill="#8aa0c4">translates Eve sessions</text>
+    <text x="157" y="404" text-anchor="middle" font-size="11.5" fill="#8aa0c4">and stream events</text>
+  </g>
+  <g>
+    <rect x="315" y="348" width="250" height="66" rx="13" fill="#0e1626" stroke="#243250" stroke-width="1.5"/>
+    <rect x="315" y="348" width="250" height="4" rx="2" fill="#2bd4ff"/>
+    <text x="440" y="372" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700" fill="#9ce8ff">@sigil/agent-react-query</text>
+    <text x="440" y="390" text-anchor="middle" font-size="11.5" fill="#8aa0c4">routes outcomes through</text>
+    <text x="440" y="404" text-anchor="middle" font-size="11.5" fill="#8aa0c4">app-owned handlers</text>
+  </g>
+  <g>
+    <rect x="598" y="348" width="250" height="66" rx="13" fill="#0e1626" stroke="#243250" stroke-width="1.5"/>
+    <rect x="598" y="348" width="250" height="4" rx="2" fill="#2bd4ff"/>
+    <text x="723" y="372" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" fill="#9ce8ff">@sigil/agent-gonk</text>
+    <text x="723" y="390" text-anchor="middle" font-size="11.5" fill="#8aa0c4">binds authenticated</text>
+    <text x="723" y="404" text-anchor="middle" font-size="11.5" fill="#8aa0c4">Gonk MCP tools</text>
+  </g>
+
+  <!-- adapters bind DOWN to their external system: three verticals, y 414 -> 448 -->
+  <line x1="157" y1="414" x2="157" y2="448" stroke="#5a6f96" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="440" y1="414" x2="440" y2="448" stroke="#5a6f96" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="723" y1="414" x2="723" y2="448" stroke="#5a6f96" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- EXTERNAL SYSTEMS band: label y=440, three cards w=250 h=58 y=448 -->
+  <text x="172" y="440" font-size="11" font-weight="600" letter-spacing="1.5" fill="#6f84a8">EXTERNAL SYSTEMS</text>
+  <g>
+    <rect x="32" y="448" width="250" height="58" rx="13" fill="#0e1626" stroke="#2b3753" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="157" y="474" text-anchor="middle" font-size="16" font-weight="700" fill="#cdd9ee">Eve runtime</text>
+    <text x="157" y="493" text-anchor="middle" font-size="11.5" fill="#8aa0c4">session + stream execution</text>
+  </g>
+  <g>
+    <rect x="315" y="448" width="250" height="58" rx="13" fill="#0e1626" stroke="#2b3753" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="440" y="474" text-anchor="middle" font-size="16" font-weight="700" fill="#cdd9ee">React Query cache</text>
+    <text x="440" y="493" text-anchor="middle" font-size="11.5" fill="#8aa0c4">host-owned application cache</text>
+  </g>
+  <g>
+    <rect x="598" y="448" width="250" height="58" rx="13" fill="#0e1626" stroke="#3a2415" stroke-width="1.5"/>
+    <rect x="598" y="448" width="250" height="4" rx="2" fill="#ff7a18"/>
+    <text x="723" y="474" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffd9b8">Authenticated Gonk MCP</text>
+    <text x="723" y="493" text-anchor="middle" font-size="11.5" fill="#caa183">consent-gated tool calls</text>
+  </g>
+
+  <text x="440" y="532" text-anchor="middle" font-size="12.5" fill="#6f84a8">A new runtime adapter proves itself against @sigil/agent's conformance suite before shipping.</text>
+</svg>
