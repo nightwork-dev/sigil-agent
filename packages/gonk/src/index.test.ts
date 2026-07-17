@@ -342,4 +342,78 @@ describe("embedded authenticated MCP integration", () => {
     expect(observedPrincipalIds).not.toHaveLength(0);
     expect(new Set(observedPrincipalIds).size).toBe(1);
   });
+
+  it("makes a hidden tools/call indistinguishable from missing and never executes it", async () => {
+    const registry = new ToolRegistry();
+    let hiddenExecutions = 0;
+    registry.register([
+      {
+        name: "visible-tool",
+        description: "Visible tool",
+        approval: "read",
+        input: passthrough(),
+        handler: async () => ({ data: { ok: true } }),
+      },
+      {
+        name: "hidden-tool",
+        description: "Must not be disclosed",
+        approval: "read",
+        input: passthrough(),
+        handler: async () => {
+          hiddenExecutions += 1;
+          return { data: { hidden: true } };
+        },
+      },
+    ]);
+    const handler = createAgentWebMcpHandler({
+      source: registry,
+      serverName: "sigil-agent-test",
+      serverVersion: "0",
+      apiKey: bearer,
+      enableJsonResponse: true,
+      writeToolPolicy: "permissive",
+      authorize: ({ request }) =>
+        request.resource.target === "hidden-tool"
+          ? { outcome: "deny", reason: "Hidden by host policy" }
+          : { outcome: "allow", reason: "Allowed by host policy" },
+    });
+    handlers.push(handler);
+    const sessionId = await initialize(handler);
+
+    const hiddenResponse = await handler.handle(
+      rpcRequest(
+        {
+          jsonrpc: "2.0",
+          id: 4,
+          method: "tools/call",
+          params: { name: "hidden-tool", arguments: {} },
+        },
+        sessionId,
+      ),
+    );
+    const missingResponse = await handler.handle(
+      rpcRequest(
+        {
+          jsonrpc: "2.0",
+          id: 4,
+          method: "tools/call",
+          params: { name: "missing-tool", arguments: {} },
+        },
+        sessionId,
+      ),
+    );
+
+    expect(hiddenResponse.status).toBe(missingResponse.status);
+    const hiddenBody = await hiddenResponse.json();
+    const missingBody = await missingResponse.json();
+    const normalizeRequestedName = (value: unknown) =>
+      JSON.stringify(value)
+        .replaceAll("hidden-tool", "<requested-tool>")
+        .replaceAll("missing-tool", "<requested-tool>");
+    expect(normalizeRequestedName(hiddenBody)).toBe(
+      normalizeRequestedName(missingBody),
+    );
+    expect(JSON.stringify(hiddenBody)).not.toContain("Must not be disclosed");
+    expect(hiddenExecutions).toBe(0);
+  });
 });
