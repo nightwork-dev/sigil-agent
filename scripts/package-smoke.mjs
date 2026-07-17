@@ -195,10 +195,6 @@ function run(command, args, cwd) {
   }
 }
 
-function rm(target) {
-  fs.rmSync(target, { recursive: true, force: true });
-}
-
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
