@@ -87,9 +87,9 @@ Conformance (`./conformance`):
 - `runAgentRuntimeConformance(fixture)` — runs the success/failure/
   cancellation and (optional) reconnect/tool-input scenarios against a test
   fixture's `AgentRuntimeSession` and asserts every result validates against
-  the core schemas. See "Conformance suite" in
-  [`../../docs/HOST-INTEGRATION.md`](../../docs/HOST-INTEGRATION.md) for how
-  an adapter author wires this against a new runtime.
+  the core schemas. The repository host contract at
+  <https://github.com/nightwork-dev/sigil-agent/blob/main/docs/HOST-INTEGRATION.md>
+  shows how an adapter author wires this against a new runtime.
 
 ## Example
 
@@ -145,6 +145,5 @@ function AgentTriggerLabel() {
   `@niwork/agent-react-query`) invalidates or replaces cached reads, it never
   performs the write.
 
-See [`../../docs/HOST-INTEGRATION.md`](../../docs/HOST-INTEGRATION.md) for
-the full host contract and [`../../docs/specs/`](../../docs/specs/) for the
-ratified design decisions behind these contracts.
+The full host contract and ratified design decisions live in the repository:
+<https://github.com/nightwork-dev/sigil-agent/tree/main/docs>.

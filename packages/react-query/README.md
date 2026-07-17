@@ -104,5 +104,6 @@ function useOutcomeDispatcher() {
   reads** — always prefer it over `replace` when the resource carries a
   revision.
 
-See [`../../docs/HOST-INTEGRATION.md`](../../docs/HOST-INTEGRATION.md) for
-where this dispatcher fits in the overall host wiring order.
+See
+<https://github.com/nightwork-dev/sigil-agent/blob/main/docs/HOST-INTEGRATION.md>
+for where this dispatcher fits in the overall host wiring order.

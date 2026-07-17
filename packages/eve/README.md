@@ -97,6 +97,6 @@ function useThreadSession(thread: {
   `AgentCapabilityCatalogSchema` before returning — it never carries
   execution or authorization semantics.
 
-See [`../../docs/HOST-INTEGRATION.md`](../../docs/HOST-INTEGRATION.md) for
-the full host contract, including how the conformance suite in
-`@niwork/agent/conformance` exercises an adapter like this one.
+The full host contract, including how the conformance suite in
+`@niwork/agent/conformance` exercises an adapter like this one, lives at
+<https://github.com/nightwork-dev/sigil-agent/blob/main/docs/HOST-INTEGRATION.md>.

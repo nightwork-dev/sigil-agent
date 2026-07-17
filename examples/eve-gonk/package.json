@@ -1,0 +1,18 @@
+{
+  "name": "@sigil-agent-example/eve-gonk",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gonk/tool-registry": "0.3.1",
+    "@niwork/agent": "workspace:^",
+    "@niwork/agent-eve": "workspace:^",
+    "@niwork/agent-gonk": "workspace:^"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

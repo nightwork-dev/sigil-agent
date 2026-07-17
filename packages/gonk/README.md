@@ -91,5 +91,6 @@ export function createSigilMcpHandler({ apiKey, port }: { apiKey: string; port: 
   `WebMcpHandler` the host mounts into its own Request/Response server —
   it does not start one.
 
-See [`../../docs/HOST-INTEGRATION.md`](../../docs/HOST-INTEGRATION.md) for
-how authenticated tool transport fits into the overall host contract.
+See
+<https://github.com/nightwork-dev/sigil-agent/blob/main/docs/HOST-INTEGRATION.md>
+for how authenticated tool transport fits into the overall host contract.

@@ -8,6 +8,18 @@
     "skipLibCheck": true,
     "declaration": true,
     "declarationMap": true,
-    "noEmit": true
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@niwork/agent": ["packages/core/src/index.ts"],
+      "@niwork/agent/*": [
+        "packages/core/src/*.ts",
+        "packages/core/src/*.tsx"
+      ],
+      "@niwork/agent-eve": ["packages/eve/src/index.ts"],
+      "@niwork/agent-eve/*": ["packages/eve/src/*.ts"],
+      "@niwork/agent-gonk": ["packages/gonk/src/index.ts"],
+      "@niwork/agent-react-query": ["packages/react-query/src/index.ts"]
+    }
   }
 }
