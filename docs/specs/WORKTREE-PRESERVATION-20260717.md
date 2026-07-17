@@ -6,7 +6,7 @@ does not make either dirty worktree canonical.
 
 ## Sigil Chat donor worktree
 
-- path: `/Users/dr/Dev/templates/worktrees/sigil-chat`
+- path: the Sigil Chat donor worktree (a `codex/sigil-chat` checkout of the Sigil Design repository; since retired)
 - branch: `codex/sigil-chat`
 - base commit: `ff89086696340fe302537d426826379664d2b5fe`
 - status entries: 108 (55 tracked, 53 untracked)
@@ -18,7 +18,7 @@ does not make either dirty worktree canonical.
 
 ## Sigil Agent extraction worktree
 
-- path: `/Users/dr/Dev/templates/sigil-agent`
+- path: this repository's working tree
 - branch: `codex/sigil-agent-extraction`
 - base commit: `0cf72f488271cf0ec8039ec18ef9f664e6c276da`
 - status entries before this record: 38 (17 tracked, 21 untracked)

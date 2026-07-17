@@ -1,32 +1,46 @@
 # Gonk / Sigil Agent consumer-spec split manifest
 
-> Status: prepared, not executed
+> Status: executed 2026-07-17
 > Governing task: Sigil Chat `EXECUTION-TASKS.md` T21
 
-The three mixed Sigil Chat specifications cannot be copied wholesale into
-either repository. This manifest records the authoritative seam so the split
-can be executed once the Gonk-owned canonical documents exist.
+The three former mixed Sigil Chat specifications were replaced with
+provenance notes after the Gonk-owned canonical documents shipped. This
+manifest records the completed authority seam.
 
 ## Gonk-owned canonical material
 
 Gonk owns protocol, persistence, retrieval, authorization, and security
-semantics. The future Gonk documents must be the sole authority for:
+semantics. These documents are the sole authority:
 
-- context contributor, compiler, budget, clearance, receipt, saved-set, and
-  persistence contracts;
+- `gonk-core/docs/context-design.md`;
+- `gonk-core/docs/skills-design.md`;
+- `gonk-core/docs/retrieval-design.md`; and
+- `gonk/docs.local/specs/SIGIL-GONK-CONTRACT-DISPOSITION-20260716.md` for the
+  cross-repository disposition and shipped package anchors.
+
+They own:
+
+- context contributor, compiler, budget, clearance, and receipt contracts;
 - managed skill records, scope resolution, lifecycle, activation, provenance,
-  testing, and authorization contracts; and
+  and authorization contracts; and
 - retrieval source modes, indexing generations, query/ranking, authoritative
   resolution, citations, freshness, receipts, storage SPIs, and authorization
   gates.
 
-No version of those contracts is copied into this repository. Until Gonk lands
-their canonical homes, the existing mixed documents in Sigil Chat remain the
-historical source and T21 remains open.
+No version of those contracts is copied into this repository. The former mixed
+documents remain available in Sigil Chat git history at
+`4cce235ce8716a691510f3469831c8c9817a4e4b`; their live paths are provenance
+notes only.
 
 ## Sigil Agent consumer material
 
-Sigil Agent owns only the consumer profile:
+Sigil Agent owns only the consumer profiles:
+
+- [`CONTEXT-CONSUMER-PROFILE.md`](./CONTEXT-CONSUMER-PROFILE.md);
+- [`SKILLS-CONSUMER-PROFILE.md`](./SKILLS-CONSUMER-PROFILE.md); and
+- [`RETRIEVAL-CONSUMER-PROFILE.md`](./RETRIEVAL-CONSUMER-PROFILE.md).
+
+Those profiles cover:
 
 - context-tray and composer interaction, exact-preview UX, per-turn capture,
   React Query projection, and runtime-adapter guidance;
@@ -38,9 +52,9 @@ Sigil Agent owns only the consumer profile:
 These consumer documents must link to Gonk's canonical contracts rather than
 restating their TypeScript interfaces or lifecycle rules.
 
-## Execution rule
+## Completed execution
 
-The split is atomic across the two repositories: land the Gonk canonical
-documents, extract only the consumer sections here, then replace the mixed
-Sigil Chat documents with links and provenance notes. Do not leave two
-authoritative copies during a staged migration.
+The Gonk canonical documents and Core 0.3.1 packages landed first. Sigil Agent
+then extracted only consumer guidance, and Sigil Chat replaced the mixed specs
+with links and provenance notes. There is now one authoritative contract home
+per concern.
