@@ -14,10 +14,11 @@ composition:
 - `registry` contains installable HUD, chat, context, and approval UI.
 
 This repository does not ship a simulated reference application. Sigil Chat is
-the live integration proof for local Codex through Eve, authenticated Gonk
-tools, React Query reconciliation, attention context, approval, sessions, and
-forking. See [`docs/HOST-INTEGRATION.md`](./docs/HOST-INTEGRATION.md) for the
-host contract a consuming application must implement.
+the live integration proof, exercising a real agent runtime through Eve,
+authenticated Gonk tools, React Query reconciliation, attention context,
+approval, sessions, and forking. See
+[`docs/HOST-INTEGRATION.md`](./docs/HOST-INTEGRATION.md) for the host
+contract a consuming application must implement.
 
 Core must not import Eve, Gonk, TanStack Router, React Query, or product
 persistence. Runtime adapters translate into its public contracts.
@@ -42,8 +43,8 @@ and Sigil Agent should prove adapters before changing its core contracts.
 | [`@sigil/agent-gonk`](./packages/gonk) | Authenticated, framework-mountable Gonk Web MCP handlers and tool-consent bridging. |
 | [`registry`](./registry) | Owned-source HUD/chat/context/approval UI, installed through the Sigil registry rather than imported as a package. |
 
-All four packages are published at `0.1.x` on the local Verdaccio registry
-(`localhost:4873`).
+All four packages are published at `0.1.x` on a configured npm registry (a
+local Verdaccio instance at `localhost:4873` during development).
 
 ## Quickstart
 
@@ -67,11 +68,6 @@ Embedding the HUD in a host application:
    See [`docs/HOST-INTEGRATION.md`](./docs/HOST-INTEGRATION.md) for the
    verified step-by-step order, including attention context, React Query
    reconciliation, and authenticated Gonk tool transport.
-
-This repository does not ship a simulated reference application. Sigil Chat is
-the live integration proof for local Codex through Eve, authenticated Gonk
-tools, React Query reconciliation, attention context, approval, sessions, and
-forking.
 
 ## Docs index
 

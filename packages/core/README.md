@@ -11,9 +11,10 @@ like to the UI layer — nothing here talks to a specific agent runtime.
 pnpm add @sigil/agent
 ```
 
-This package is published at `0.1.x` to the local Verdaccio registry
-(`localhost:4873`); point `pnpm` at it the same way you would for any other
-`@sigil/*` package in this ecosystem.
+This package is published at `0.1.x` to a configured npm registry (a local
+Verdaccio instance at `localhost:4873` during development); point `pnpm` at
+it the same way you would for any other `@sigil/*` package in this
+ecosystem.
 
 ## API surface
 
@@ -96,8 +97,7 @@ Conformance (`./conformance`):
 
 Providing a session and reading it back, grounded in
 [`packages/eve/src/index.ts`](../eve/src/index.ts) (`createEveRuntimeSession`)
-and Sigil Chat's `AppAgentSessions`
-(`sigil-chat/apps/web/src/components/agent-sessions.tsx`):
+and Sigil Chat's `AppAgentSessions` component (`agent-sessions.tsx`):
 
 ```tsx
 import {

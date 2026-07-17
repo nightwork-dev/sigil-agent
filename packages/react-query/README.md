@@ -12,8 +12,9 @@ agent — every write goes through a handler the host wrote and registered.
 pnpm add @sigil/agent-react-query
 ```
 
-Published at `0.1.x` to the local Verdaccio registry (`localhost:4873`).
-Requires `@sigil/agent` and `@tanstack/react-query` (`^5.0.0`) as siblings.
+Published at `0.1.x` to a configured npm registry (a local Verdaccio
+instance at `localhost:4873` during development). Requires `@sigil/agent`
+and `@tanstack/react-query` (`^5.0.0`) as siblings.
 
 ## API surface
 
@@ -49,10 +50,8 @@ Outcomes are deduplicated by `id` before dispatch (via
 
 ## Example
 
-Grounded in Sigil Chat's `agent-domain-outcomes.tsx`
-(`sigil-chat/apps/web/src/lib/agent-domain-outcomes.tsx:16-50`), which
-registers one handler and invalidates a detail query on a document-changed
-outcome:
+Grounded in Sigil Chat's `agent-domain-outcomes.tsx` module, which registers
+one handler and invalidates a detail query on a document-changed outcome:
 
 ```tsx
 import type { AgentDomainOutcome } from "@sigil/agent/outcomes"

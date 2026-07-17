@@ -3,12 +3,11 @@
 Sigil Agent supplies versioned contracts and runtime adapters plus owned-source
 UI. It deliberately does not ship a simulated reference application.
 
-The verified live consumer is Sigil Chat. Its integration proves local Codex
-through Eve, authenticated Gonk MCP tools, React Query reconciliation,
-attention context, approval consent, multiple sessions, semantic forks,
-streaming, cancellation, and reconnect behavior. Every code fragment below is
-drawn from that integration (`sigil-chat/apps/web/src/` and
-`sigil-chat/apps/gonk/src/`).
+The verified live consumer is Sigil Chat. Its integration proves a real agent
+runtime through Eve, authenticated Gonk MCP tools, React Query
+reconciliation, attention context, approval consent, multiple sessions,
+semantic forks, streaming, cancellation, and reconnect behavior. Every code
+fragment below is drawn from that integration.
 
 ## Package responsibilities
 
@@ -51,8 +50,8 @@ earlier ones establish. This is the order Sigil Chat wires them in.
 
 Mount one `@sigil/agent-gonk` Web MCP handler per server, with an
 `AgentMcpAuthorizationPolicy` deciding whether an authenticated principal may
-call application tools at all (`sigil-chat/apps/gonk/src/mcp-handler.ts`,
-`auth.ts`):
+call application tools at all (Sigil Chat's MCP handler and authorization
+policy):
 
 ```ts
 import { createAgentWebMcpHandler, type AgentMcpAuthorizationPolicy } from "@sigil/agent-gonk"
@@ -87,7 +86,7 @@ need explicit approval."
 
 Build an `AgentRuntimeSession` per active thread. Sigil Chat layers
 persistence, fork-context composition, and a same-turn re-entrancy guard
-around `useEveRuntimeSession` (`sigil-chat/apps/web/src/components/agent-sessions.tsx:274-310`):
+around `useEveRuntimeSession` (its `agent-sessions.tsx`):
 
 ```tsx
 const eveSession = useEveRuntimeSession({
@@ -120,12 +119,12 @@ through the conformance suite (see below) before treating it as done.
 ### 3. Session and thread persistence
 
 Own durable session storage, active-thread preference, and fork provenance
-outside `@sigil/agent`. Sigil Chat's `agent-threads.ts` /
-`agent-threads.server.ts` back `AgentThreadControls` with real queries and
-mutations, and `agent-session-persistence.ts` coordinates single-writer
-snapshot persistence against `useEveRuntimeSession`'s `onEvent`/`onFinish`
-callbacks. Provide `AgentThreadControlsProvider` above the session provider
-so HUD thread-switcher UI can read it:
+outside `@sigil/agent`. Sigil Chat's `agent-threads` domain module backs
+`AgentThreadControls` with real queries and mutations, and a dedicated
+session-persistence coordinator handles single-writer snapshot persistence
+against `useEveRuntimeSession`'s `onEvent`/`onFinish` callbacks. Provide
+`AgentThreadControlsProvider` above the session provider so HUD
+thread-switcher UI can read it:
 
 ```tsx
 <AgentThreadControlsProvider value={controls}>
@@ -143,7 +142,7 @@ Provide an `AttentionContext` (`application`, `route`, `selection(s)`,
 per-turn context draft (`@sigil/agent/context-draft`) layer user-added
 attachments and exclusions on top of it. Serialize both into
 `AgentSendInput.clientContext` before sending, respecting the user's stored
-privacy level (`sigil-chat/apps/web/src/hooks/use-app-agent-session.ts`):
+privacy level (Sigil Chat's session-wrapping hook):
 
 ```tsx
 const send = useCallback<AgentRuntimeSession["send"]>(async (input) => {
@@ -179,7 +178,7 @@ silently widen it.
 
 Register one `AgentOutcomeReconciliationHandler` per domain outcome `kind`
 your tools can produce, and dispatch outcomes as they arrive from tool output
-(`sigil-chat/apps/web/src/lib/agent-domain-outcomes.tsx`):
+(Sigil Chat's `agent-domain-outcomes` module):
 
 ```tsx
 export function createAgentDomainOutcomeDispatcher(queryClient: QueryClient) {
@@ -193,9 +192,8 @@ export function createAgentDomainOutcomeDispatcher(queryClient: QueryClient) {
 ```
 
 Sigil Chat extracts outcomes from tool `output` fields via a small client
-command projector (`AgentOutcomeProjector`,
-`sigil-chat/apps/web/src/components/agent/agent-outcome-projector.tsx`) that
-watches `session.data.messages` for newly-`output-available` tool calls and
+command projector (`AgentOutcomeProjector`) that watches
+`session.data.messages` for newly-`output-available` tool calls and
 dispatches whatever domain outcome (or DOM command) they carry — that
 transport shape is application-specific, not part of `@sigil/agent`'s
 contract.

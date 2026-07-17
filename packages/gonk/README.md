@@ -12,9 +12,10 @@ per-tool-call consent.
 pnpm add @sigil/agent-gonk
 ```
 
-Published at `0.1.x` to the local Verdaccio registry (`localhost:4873`).
-Depends on `@gonk/auth`, `@gonk/tool-registry`, and `@gonk/tool-registry-mcp`
-(all pinned to `0.3.1`).
+Published at `0.1.x` to a configured npm registry (a local Verdaccio
+instance at `localhost:4873` during development). Depends on `@gonk/auth`,
+`@gonk/tool-registry`, and `@gonk/tool-registry-mcp` (all pinned to
+`0.3.1`).
 
 ## API surface
 
@@ -50,11 +51,10 @@ Depends on `@gonk/auth`, `@gonk/tool-registry`, and `@gonk/tool-registry-mcp`
 
 ## Example
 
-Grounded in Sigil Chat's `mcp-handler.ts` and `auth.ts`
-(`sigil-chat/apps/gonk/src/`), which mounts one handler with a permissive
-application-authorization policy (all authenticated principals may call
-application tools) and leaves per-call risk to the registry's approval
-provider:
+Grounded in Sigil Chat's `mcp-handler.ts` and `auth.ts`, which mount one
+handler with a permissive application-authorization policy (all
+authenticated principals may call application tools) and leave per-call
+risk to the registry's approval provider:
 
 ```ts
 import { createAgentWebMcpHandler, type AgentMcpAuthorizationPolicy } from "@sigil/agent-gonk"

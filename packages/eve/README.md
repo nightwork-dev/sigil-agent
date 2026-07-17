@@ -11,8 +11,9 @@ the host application.
 pnpm add @sigil/agent-eve
 ```
 
-Published at `0.1.x` to the local Verdaccio registry (`localhost:4873`).
-Requires `@sigil/agent` and `eve` (`0.24.4`) as siblings.
+Published at `0.1.x` to a configured npm registry (a local Verdaccio
+instance at `localhost:4873` during development). Requires `@sigil/agent`
+and `eve` (`0.24.4`) as siblings.
 
 ## API surface
 
@@ -59,9 +60,9 @@ Session/fork helpers (`./session`):
 
 ## Example
 
-Grounded in Sigil Chat's `ActiveAgentSession`
-(`sigil-chat/apps/web/src/components/agent-sessions.tsx:274-310`), which wraps
-`useEveRuntimeSession` with persistence and fork-context composition:
+Grounded in Sigil Chat's `ActiveAgentSession` component (`agent-sessions.tsx`),
+which wraps `useEveRuntimeSession` with persistence and fork-context
+composition:
 
 ```tsx
 import { useEveRuntimeSession } from "@sigil/agent-eve"

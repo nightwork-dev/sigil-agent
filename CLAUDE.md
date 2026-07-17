@@ -74,11 +74,11 @@ fixture before shipping — see "Conformance suite" in
 No `publish`/`release` script exists in any `package.json` yet. Packages are
 versioned in their own `package.json` (`@sigil/agent`, `@sigil/agent-eve`,
 `@sigil/agent-react-query` at `0.1.0`; `@sigil/agent-gonk` at `0.1.2`) and
-published to the local Verdaccio registry (`localhost:4873`) by hand — see
-the `local-registry` skill/doc for the publish flow shared across `@sigil/*`
-packages. `registry` (`@sigil/agent-registry-source`) is `"private": true`
-and is never published as an npm package; it is distributed only through the
-Sigil Design registry's `registry.json` install contract.
+published to a configured npm registry by hand (a local Verdaccio instance
+at `localhost:4873` during development). `registry`
+(`@sigil/agent-registry-source`) is `"private": true` and is never published
+as an npm package; it is distributed only through the Sigil Design
+registry's `registry.json` install contract.
 
 ## Specs
 
