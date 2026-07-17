@@ -168,7 +168,9 @@ and attention/context serialization — read it before wiring a real host.
 - [`docs/specs/AGENT-UI-PROTOCOL-DECISION.md`](./docs/specs/AGENT-UI-PROTOCOL-DECISION.md)
   — AI SDK UI vs. AG-UI ruling.
 - [`docs/specs/`](./docs/specs/) — the remaining ratified design decisions:
-  `CONTEXT-CONSUMER-PROFILE.md`, `GONK-CONSUMER-SPLIT-MANIFEST.md`,
-  `RETRIEVAL-CONSUMER-PROFILE.md`, `SKILLS-CONSUMER-PROFILE.md`.
+  `CONTEXT-CONSUMER-PROFILE.md`, `RETRIEVAL-CONSUMER-PROFILE.md`,
+  `SKILLS-CONSUMER-PROFILE.md`. The executed Gonk/Sigil Agent consumer-spec
+  split manifest that produced them is retained locally as program history,
+  not part of this tracked tree.
 - [`CLAUDE.md`](./CLAUDE.md) (symlinked as `AGENTS.md`) — repo orientation
   for agents working in this codebase.

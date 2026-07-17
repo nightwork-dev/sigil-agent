@@ -84,6 +84,7 @@ registry's `registry.json` install contract.
 
 [`docs/specs/`](./docs/specs/) records ratified design decisions:
 `AGENT-UI-PROTOCOL-DECISION.md` (AI SDK UI vs. AG-UI), `CONTEXT-CONSUMER-
-PROFILE.md`, `GONK-CONSUMER-SPLIT-MANIFEST.md`, `RETRIEVAL-CONSUMER-
-PROFILE.md`, `SKILLS-CONSUMER-PROFILE.md`. Read the relevant spec before
-changing behavior it covers rather than re-deriving the decision from code.
+PROFILE.md`, `RETRIEVAL-CONSUMER-PROFILE.md`, `SKILLS-CONSUMER-PROFILE.md`.
+Read the relevant spec before changing behavior it covers rather than
+re-deriving the decision from code. The executed manifest that split these
+profiles out of Gonk's consumer-spec is retained locally as program history.
