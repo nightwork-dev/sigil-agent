@@ -1,6 +1,21 @@
 # sigil-agent
 
-Embedded-agent contracts, runtime adapters, and owned-source Sigil UI.
+> **Embed an agent surface without marrying a runtime.** Your app renders
+> sessions, streaming turns, tool approvals, and attention context against one
+> set of closed, validated React contracts — and the runtime behind them is an
+> adapter you can swap.
+
+## Why
+
+Every agent UI starts the same way: components written directly against one
+runtime's wire format. The types leak, the approval button quietly becomes
+policy, and a year later the "chat component" cannot render anything but that
+one backend. sigil-agent is the extraction of a real product's agent surface
+into the boundary that prevents this: a runtime-neutral core whose schemas
+fail closed on unknown provider fields, adapters that translate rather than
+re-export, and visual components you install as owned source and restyle
+freely. The core never imports a runtime; a conformance suite defines what any
+runtime adapter must prove.
 
 The repository deliberately separates versioned behavior from copied visual
 composition:
