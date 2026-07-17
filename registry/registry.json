@@ -11,6 +11,7 @@
         "react"
       ],
       "registryDependencies": [
+        "@sigil/button",
         "@sigil/floating-dock"
       ],
       "files": [

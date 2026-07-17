@@ -5,10 +5,9 @@ import {
   AgentThreadControlsProvider,
   AttentionProvider,
 } from "@sigil/agent";
-import { AgentHud } from "../../../registry/src/agent-hud";
-import {
-  ReferenceAgentHost,
-} from "./runtime";
+import { AgentHud } from "@/registry/sigil/ui/agent-hud";
+import { Button } from "@/registry/sigil/ui/button";
+import { ReferenceAgentHost } from "./runtime";
 import { useReferenceIssue } from "./queries";
 
 export function App({ queryClient }: { readonly queryClient: QueryClient }) {
@@ -68,10 +67,13 @@ function ReferenceHost({ host }: { readonly host: ReferenceAgentHost }) {
               </div>
 
               <div className="controls">
-                <button onClick={() => threadControls.createThread()} type="button">
+                <Button
+                  onClick={() => threadControls.createThread()}
+                  type="button"
+                >
                   New session
-                </button>
-                <button
+                </Button>
+                <Button
                   onClick={() =>
                     threadControls.forkActiveThread({
                       sourceThreadId: snapshot.activeThreadId,
@@ -79,25 +81,35 @@ function ReferenceHost({ host }: { readonly host: ReferenceAgentHost }) {
                     })
                   }
                   type="button"
+                  variant="secondary"
                 >
                   Fork active
-                </button>
-                <button onClick={() => host.reconnect()} type="button">
+                </Button>
+                <Button
+                  onClick={() => host.reconnect()}
+                  type="button"
+                  variant="ghost"
+                >
                   Reconnect
-                </button>
+                </Button>
               </div>
 
               <section className="session-list" aria-label="Reference sessions">
                 {snapshot.threads.map((thread) => (
-                  <button
+                  <Button
                     data-active={thread.id === snapshot.activeThreadId}
                     key={thread.id}
                     onClick={() => threadControls.selectThread(thread.id)}
                     type="button"
+                    variant={
+                      thread.id === snapshot.activeThreadId
+                        ? "secondary"
+                        : "ghost"
+                    }
                   >
                     <span>{thread.title}</span>
                     <small>{thread.status}</small>
-                  </button>
+                  </Button>
                 ))}
               </section>
 

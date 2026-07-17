@@ -20,6 +20,10 @@ assert(
   "agent-hud must declare @sigil/floating-dock as a registry dependency",
 );
 assert(
+  item.registryDependencies.includes("@sigil/button"),
+  "agent-hud must declare @sigil/button as a registry dependency",
+);
+assert(
   !Object.hasOwn(packageJson.dependencies ?? {}, "@workspace/ui") &&
     !Object.hasOwn(packageJson.devDependencies ?? {}, "@workspace/ui"),
   "registry package must not depend on sibling @workspace/ui",
@@ -31,6 +35,11 @@ assert(
 assert(
   agentHudSource.includes('from "@/registry/sigil/ui/floating-dock"'),
   "AgentHud must import FloatingDock from the installed Sigil registry path",
+);
+assert(
+  agentHudSource.includes('from "@/registry/sigil/ui/button"') &&
+    agentHudSource.includes('from "@/registry/sigil/lib/agent-hud-state"'),
+  "AgentHud imports must match their installed registry targets",
 );
 assert(
   !agentHudSource.includes("@workspace/ui/components/floating-dock"),
@@ -100,6 +109,16 @@ function runInstalledTypecheckSmoke() {
   const smokeRoot = path.join(packageRoot, ".tmp/installed-contract");
   fs.rmSync(smokeRoot, { recursive: true, force: true });
   fs.mkdirSync(path.join(smokeRoot, "stubs"), { recursive: true });
+  fs.mkdirSync(path.join(smokeRoot, "registry/sigil/ui"), { recursive: true });
+  fs.mkdirSync(path.join(smokeRoot, "registry/sigil/lib"), { recursive: true });
+  fs.copyFileSync(
+    path.join(packageRoot, "src/agent-hud.tsx"),
+    path.join(smokeRoot, "registry/sigil/ui/agent-hud.tsx"),
+  );
+  fs.copyFileSync(
+    path.join(packageRoot, "src/agent-hud-state.ts"),
+    path.join(smokeRoot, "registry/sigil/lib/agent-hud-state.ts"),
+  );
   fs.writeFileSync(
     path.join(smokeRoot, "stubs/floating-dock.tsx"),
     `import type { ComponentProps, ReactElement, ReactNode } from "react";
@@ -139,6 +158,18 @@ export const FloatingDock: {
     "utf8",
   );
   fs.writeFileSync(
+    path.join(smokeRoot, "stubs/button.tsx"),
+    `import type { ComponentProps, ReactElement } from "react";
+
+export interface ButtonProps extends ComponentProps<"button"> {
+  size?: "sm";
+  variant?: "default" | "ghost" | "secondary";
+}
+export function Button(props: ButtonProps): ReactElement;
+`,
+    "utf8",
+  );
+  fs.writeFileSync(
     path.join(smokeRoot, "tsconfig.json"),
     JSON.stringify(
       {
@@ -148,11 +179,15 @@ export const FloatingDock: {
           jsx: "react-jsx",
           noEmit: true,
           paths: {
+            "@/registry/sigil/lib/agent-hud-state": [
+              "registry/sigil/lib/agent-hud-state.ts",
+            ],
+            "@/registry/sigil/ui/button": ["stubs/button.tsx"],
             "@/registry/sigil/ui/floating-dock": ["stubs/floating-dock.tsx"],
             "@sigil/agent": ["../../../packages/core/src/index.ts"],
           },
         },
-        files: ["../../src/agent-hud.tsx"],
+        files: ["registry/sigil/ui/agent-hud.tsx"],
       },
       null,
       2,
