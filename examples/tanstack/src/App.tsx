@@ -117,7 +117,6 @@ function ReferenceHost({ host }: { readonly host: ReferenceAgentHost }) {
                   sourceThreadId: snapshot.activeThreadId,
                   sourceRevision: issue.revision,
                 }}
-                navigationTarget={<span>Reference workspace</span>}
                 placeholder="Try: update the budget, then always allow"
                 threadControls={threadControls}
               />

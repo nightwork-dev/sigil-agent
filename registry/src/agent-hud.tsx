@@ -85,9 +85,7 @@ function Panel({
     <>
       <AgentStatus status={session.status} />
       {actions}
-      {navigationTarget ? (
-        <FloatingDock.Expand render={navigationTarget} />
-      ) : null}
+      <FloatingDock.Expand render={navigationTarget} />
     </>
   );
 
