@@ -1,6 +1,6 @@
 {
   "name": "@sigil/agent-gonk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "Apache-2.0",
   "type": "module",
   "files": [
@@ -15,9 +15,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@gonk/auth": "0.2.0",
-    "@gonk/tool-registry": "0.2.0",
-    "@gonk/tool-registry-mcp": "0.2.0"
+    "@gonk/auth": "0.3.1",
+    "@gonk/tool-registry": "0.3.1",
+    "@gonk/tool-registry-mcp": "0.3.1"
   },
   "devDependencies": {
     "typescript": "^5.9.0",

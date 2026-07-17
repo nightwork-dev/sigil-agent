@@ -122,14 +122,14 @@ importers:
   packages/gonk:
     dependencies:
       '@gonk/auth':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.3.1
+        version: 0.3.1
       '@gonk/tool-registry':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.3.1
+        version: 0.3.1
       '@gonk/tool-registry-mcp':
-        specifier: 0.2.0
-        version: 0.2.0(zod@4.4.3)
+        specifier: 0.3.1
+        version: 0.3.1(zod@4.4.3)
     devDependencies:
       typescript:
         specifier: ^5.9.0
@@ -556,18 +556,18 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@gonk/auth@0.2.0':
-    resolution: {integrity: sha512-3H9oKHlZMgixMkSE2gTClbQ9rUmS35wyYovkVh40E3d75P1c0KMB6On6wMvqRSk5hdk1zKpiMleQu0ut0Q8zsA==}
+  '@gonk/auth@0.3.1':
+    resolution: {integrity: sha512-LTLUCxRRA2bqqp+B69OPyapSjXWhZgGM4XuK9ujrIb1Aj9dfzH1ch0UgXPEYdIfAWP5uboZywaNB4yKu0CcyqQ==}
 
-  '@gonk/tool-orchestrator@0.2.0':
-    resolution: {integrity: sha512-9Nim/cUwz8A3q1C+wLOskLJmCZH6RW30z3HQzzCmQjKY99j41P6wiyl8qtVZRwGmeqsyi5DZqrKT+beBec7wzw==}
+  '@gonk/tool-orchestrator@0.3.1':
+    resolution: {integrity: sha512-SnTWz1ZkaTFxyThCs+8j/KwIXu+ZjKOSkcxne9QQZgAhlPNrn8zF49tYr0dHcw/FGScMDrWPgjLpXY+rfmHkow==}
 
-  '@gonk/tool-registry-mcp@0.2.0':
-    resolution: {integrity: sha512-QIqx4YJC5hNXYW8XG5zICZ9gKDOugif6oIKsqAIErj7jPQ+Nf1F9JIJQXeE041TrO6/I35rntTrw/dEJDHPdjg==}
+  '@gonk/tool-registry-mcp@0.3.1':
+    resolution: {integrity: sha512-+qnrd69Hnb+rm69+gXjGZyTq5/uhlyf4pdJq2TVqzSsCS9n2UD+vovDTIZiMm4uvNW2aWeIJDKr6qKkVpsGGIw==}
     hasBin: true
 
-  '@gonk/tool-registry@0.2.0':
-    resolution: {integrity: sha512-WVK4Z7ImxSbsDsnKkM4RuZjJ1xaRWnwjBDbExW13ng2DMThh/GUrGoZ+rbn5Fw7gLk3FigQhylENjvaleSTk1w==}
+  '@gonk/tool-registry@0.3.1':
+    resolution: {integrity: sha512-uxbMCQGZygG3jBQJ3jV69uFT1DsfgNnq5J2veJ+l3MSaYGqP0BCisKbfOjCfp20fRl+NyL+QHQFuK1WlFVIFhQ==}
     peerDependencies:
       '@gonk/scope': '>=0.1.0 <1'
     peerDependenciesMeta:
@@ -2707,20 +2707,20 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@gonk/auth@0.2.0': {}
+  '@gonk/auth@0.3.1': {}
 
-  '@gonk/tool-orchestrator@0.2.0':
+  '@gonk/tool-orchestrator@0.3.1':
     dependencies:
-      '@gonk/tool-registry': 0.2.0
+      '@gonk/tool-registry': 0.3.1
       '@standard-schema/spec': 1.1.0
     transitivePeerDependencies:
       - '@gonk/scope'
 
-  '@gonk/tool-registry-mcp@0.2.0(zod@4.4.3)':
+  '@gonk/tool-registry-mcp@0.3.1(zod@4.4.3)':
     dependencies:
-      '@gonk/auth': 0.2.0
-      '@gonk/tool-orchestrator': 0.2.0
-      '@gonk/tool-registry': 0.2.0
+      '@gonk/auth': 0.3.1
+      '@gonk/tool-orchestrator': 0.3.1
+      '@gonk/tool-registry': 0.3.1
       '@modelcontextprotocol/sdk': 1.29.0(zod@4.4.3)
     transitivePeerDependencies:
       - '@cfworker/json-schema'
@@ -2728,9 +2728,9 @@ snapshots:
       - supports-color
       - zod
 
-  '@gonk/tool-registry@0.2.0':
+  '@gonk/tool-registry@0.3.1':
     dependencies:
-      '@gonk/auth': 0.2.0
+      '@gonk/auth': 0.3.1
       '@standard-schema/spec': 1.1.0
 
   '@hono/node-server@1.19.14(hono@4.12.30)':
