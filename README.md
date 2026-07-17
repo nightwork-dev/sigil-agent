@@ -5,17 +5,30 @@
 > set of closed, validated React contracts — and the runtime behind them is an
 > adapter you can swap.
 
+<p align="center"><img src="assets/agent-hud.png" alt="The agent-hud registry component embedded in Sigil Chat: a floating dock panel showing a live agent session with a user message, a connection_search tool call and a gonk__sigil-chat-status tool call both marked output available, and the assistant's rendered JSON response." width="880"></p>
+
+This is the agent surface those packages render: sessions, streaming,
+tool-call approvals, and attention context, in a host application that owns
+all the policy. Nothing above is a demo widget — it's the same `agent-hud`
+registry component, `@niwork/agent` contracts, and `@niwork/agent-eve`
+adapter described below, running against a real Eve session in Sigil Chat.
+
 ## Why
 
-Every agent UI starts the same way: components written directly against one
-runtime's wire format. The types leak, the approval button quietly becomes
-policy, and a year later the "chat component" cannot render anything but that
-one backend. sigil-agent is the extraction of a real product's agent surface
-into the boundary that prevents this: a runtime-neutral core whose schemas
-fail closed on unknown provider fields, adapters that translate rather than
+Every agent UI starts the same way: a chat component written directly
+against one runtime's wire format. It works, so nobody thinks about the
+coupling — until a second runtime, a second tool-approval policy, or a
+second host application needs the same surface, and the component turns out
+to only be able to render *that one backend*. The types leak, the approval
+button quietly becomes policy, and rewriting from scratch is cheaper than
+untangling it.
+
+sigil-agent is the extraction of a real product's agent surface into the
+boundary that prevents this: a runtime-neutral core whose schemas fail
+closed on unknown provider fields, adapters that translate rather than
 re-export, and visual components you install as owned source and restyle
-freely. The core never imports a runtime; a conformance suite defines what any
-runtime adapter must prove.
+freely. The core never imports a runtime; a conformance suite defines what
+any runtime adapter must prove before you can trust it.
 
 The repository deliberately separates versioned behavior from copied visual
 composition:
@@ -62,12 +75,67 @@ and Sigil Agent should prove adapters before changing its core contracts.
 | [`@niwork/agent-gonk`](./packages/gonk) | Authenticated, framework-mountable Gonk Web MCP handlers and tool-consent bridging. |
 | [`registry`](./registry) | Owned-source HUD/chat/context/approval UI, installed through the Sigil registry rather than imported as a package. |
 
-All four packages are published at `0.1.x` on a configured npm registry (a
-local Verdaccio instance at `localhost:4873` during development).
+All four packages (`@niwork/agent`, `@niwork/agent-eve`,
+`@niwork/agent-react-query`, `@niwork/agent-gonk`) are published at `0.1.x`
+on the public npm registry — `pnpm add` works with no extra registry
+configuration. `registry` is not published as a package; its components are
+installed as owned source through the Sigil Design registry (see below).
+
+## Minimal integration
+
+This is the smallest real host: one Eve-backed session, wired through the
+runtime-neutral provider, rendered by the installed `agent-hud` component.
+It compiles as written against the published `@niwork/agent` and
+`@niwork/agent-eve` packages — no persistence, thread switching, or attention
+context, which are real host responsibilities described in
+[`docs/getting-started.md`](./docs/getting-started.md) and
+[`docs/HOST-INTEGRATION.md`](./docs/HOST-INTEGRATION.md).
+
+```tsx
+import {
+  AgentRuntimeSessionProvider,
+  useAgentRuntimeSession,
+} from "@niwork/agent"
+import { useEveRuntimeSession } from "@niwork/agent-eve"
+import { AgentHud } from "@/components/ui/agent-hud" // installed via the registry
+
+function AgentHost() {
+  const session = useEveRuntimeSession({
+    agent: "support", // matches a `withEve({ agents: { support } })` mount
+    onEvent: (event) => {
+      // project tool outcomes into your app state — see
+      // docs/HOST-INTEGRATION.md step 5 for the React Query version.
+    },
+    onFinish: (snapshot) => {
+      // persist the finished turn if your host owns session history.
+    },
+  })
+
+  return (
+    <AgentRuntimeSessionProvider session={session}>
+      <AgentHud.Root>
+        <AgentHud.Trigger />
+        <AgentHud.Panel placeholder="Ask about this workspace…" />
+      </AgentHud.Root>
+    </AgentRuntimeSessionProvider>
+  )
+}
+```
+
+`useEveRuntimeSession` and the `AgentHud` composition above are exactly the
+pattern `docs/HOST-INTEGRATION.md` builds on with persistence, fork context,
+and attention/context serialization — read it before wiring a real host.
+
+## Which package do I need?
+
+| Goal | Install |
+| --- | --- |
+| Render the HUD against Eve | `@niwork/agent` + `@niwork/agent-eve`, plus the `agent-hud` registry item |
+| Target a different runtime | `@niwork/agent` only — write your own `AgentRuntimeSession` adapter and run it through `packages/core`'s conformance suite before treating it as done |
+| Update app state from tool results | `@niwork/agent-react-query`, registering a handler per outcome `kind` |
+| Authenticated Gonk tools | `@niwork/agent-gonk`, mounted with an `AgentMcpAuthorizationPolicy` |
 
 ## Quickstart
-
-Embedding the HUD in a host application:
 
 1. Install the runtime-neutral contracts plus the adapters you need:
    ```bash
@@ -81,15 +149,19 @@ Embedding the HUD in a host application:
    ```bash
    pnpm dlx shadcn@latest add agent-hud
    ```
-3. Wire the minimum provider tree: a runtime session (from `useEveRuntimeSession`
-   or your own adapter) inside `AgentRuntimeSessionProvider`, and — if the
-   host supports multiple sessions — `AgentThreadControlsProvider` around it.
-   See [`docs/HOST-INTEGRATION.md`](./docs/HOST-INTEGRATION.md) for the
-   verified step-by-step order, including attention context, React Query
-   reconciliation, and authenticated Gonk tool transport.
+3. Wire the provider tree shown in [Minimal integration](#minimal-integration)
+   above, then extend it: `AgentThreadControlsProvider` if the host supports
+   multiple sessions, attention/context serialization, React Query outcome
+   reconciliation, and authenticated Gonk tool transport. See
+   [`docs/getting-started.md`](./docs/getting-started.md) for the full walk
+   and [`docs/HOST-INTEGRATION.md`](./docs/HOST-INTEGRATION.md) for the
+   verified step-by-step order.
 
 ## Docs index
 
+- [`docs/getting-started.md`](./docs/getting-started.md) — install, provider
+  wiring, the host responsibilities checklist, and how to confirm it's
+  working.
 - [`docs/HOST-INTEGRATION.md`](./docs/HOST-INTEGRATION.md) — the full host
   contract: what a host must own, in what order to wire it, and how the
   conformance suite validates a new runtime adapter.
