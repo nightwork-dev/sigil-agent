@@ -5,9 +5,16 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./attention": "./src/attention.tsx",
+    "./attention-telemetry": "./src/attention-telemetry.ts",
+    "./catalog": "./src/catalog.ts",
+    "./conformance": "./src/conformance.ts",
+    "./context-draft": "./src/context-draft.ts",
+    "./context-privacy": "./src/context-privacy.ts",
     "./contracts": "./src/contracts.ts",
     "./outcomes": "./src/outcomes.ts",
-    "./session": "./src/session.tsx"
+    "./session": "./src/session.tsx",
+    "./thread-controls": "./src/thread-controls.tsx"
   },
   "scripts": {
     "test": "vitest run",
@@ -15,6 +22,9 @@
   },
   "peerDependencies": {
     "react": "^19.0.0"
+  },
+  "dependencies": {
+    "@standard-schema/spec": "^1.1.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
