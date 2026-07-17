@@ -4,6 +4,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "files": [
+    "README.md",
     "src/**/*.ts",
     "!src/**/*.test.ts"
   ],
