@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 export type AgentSessionStatus = "idle" | "submitted" | "streaming" | "error";
@@ -163,7 +162,6 @@ export interface AgentThreadControls {
 
 export interface AgentNavigationAction {
   readonly label: string;
-  readonly render?: ReactNode;
   readonly run?: () => void;
 }
 
