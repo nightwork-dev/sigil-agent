@@ -7,3 +7,6 @@ coverage
 .tanstack
 .vinxi
 **/routeTree.gen.ts
+
+# Internal-only docs (never committed)
+docs.local/
