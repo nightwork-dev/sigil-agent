@@ -12,7 +12,12 @@ composition:
   and invalidation or revision-guarded cache replacement helpers.
 - `packages/gonk` binds authenticated Gonk tools and approval outcomes.
 - `registry` contains installable HUD, chat, context, and approval UI.
-- `examples/tanstack` is the reference Eve + Gonk + TanStack host.
+
+This repository does not ship a simulated reference application. Sigil Chat is
+the live integration proof for local Codex through Eve, authenticated Gonk
+tools, React Query reconciliation, attention context, approval, sessions, and
+forking. See [`docs/HOST-INTEGRATION.md`](./docs/HOST-INTEGRATION.md) for the
+host contract a consuming application must implement.
 
 Core must not import Eve, Gonk, TanStack Router, React Query, or product
 persistence. Runtime adapters translate into its public contracts.
