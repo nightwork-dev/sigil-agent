@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "sigil-agent",
+  "homepage": "https://github.com/abrisene/sigil-agent",
+  "items": [
+    {
+      "name": "agent-hud",
+      "type": "registry:ui",
+      "dependencies": [
+        "@sigil/agent",
+        "react"
+      ],
+      "registryDependencies": [
+        "@sigil/floating-dock"
+      ],
+      "files": [
+        {
+          "path": "src/agent-hud.tsx",
+          "type": "registry:ui",
+          "target": "@ui/agent-hud.tsx"
+        },
+        {
+          "path": "src/agent-hud-state.ts",
+          "type": "registry:lib",
+          "target": "@lib/agent-hud-state.ts"
+        }
+      ]
+    }
+  ]
+}
